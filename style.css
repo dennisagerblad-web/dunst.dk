@@ -1197,7 +1197,6 @@ body.calendar-archive::before {
   font-size: 14px;
   line-height: 1.35;
 }
-.search-results button { margin-top: 10px; padding: 5px 10px; border: 1px solid var(--purple); background: var(--blue); color: #111; font: inherit; cursor: pointer; }
 .menu-group { border-top: 1px solid #87e3fc; }
 .menu-group.newsletter-group { border-bottom: 1px solid #87e3fc; }
 .menu-group.newsletter-group + .menu-group { border-top: 0; }

@@ -219,54 +219,37 @@
     return [...bestPhotos.values()].sort((a, b) => b.score - a.score || b.date.localeCompare(a.date));
   }
 
-  function renderGroup(title, hits, {photos = false, initial = hits.length, onExpand} = {}) {
+  function renderGroup(title, hits, {photos = false} = {}) {
     if (!hits.length) return;
     const heading = document.createElement("h2");
+    heading.textContent = `${title} (${hits.length})`;
     const list = document.createElement("ul");
     list.className = photos ? "search-photo-grid" : "search-text-list";
-    const more = document.createElement("button");
-    more.type = "button";
-    let visible = 0;
-    function appendBatch(event) {
-      let firstNewLink;
-      const end = event ? visible + 24 : initial;
-      for (const hit of hits.slice(visible, end)) {
-        const row = document.createElement("li");
-        const link = document.createElement("a");
-        row.append(link);
-        firstNewLink ||= link;
-        if (photos) {
-          link.className = "search-photo-image";
-          link.href = hit.eventHref;
-          const image = document.createElement("img");
-          image.src = hit.image;
-          image.alt = hit.caption;
-          image.loading = "lazy";
-          image.decoding = "async";
-          link.append(image);
-          const source = document.createElement("a");
-          source.className = "search-photo-source";
-          source.href = hit.eventHref;
-          source.textContent = hit.eventTitle;
-          row.append(source);
-        } else {
-          link.href = hit.href;
-          link.textContent = hit.label;
-        }
-        list.append(row);
-        visible++;
+    for (const hit of hits) {
+      const row = document.createElement("li");
+      const link = document.createElement("a");
+      row.append(link);
+      if (photos) {
+        link.className = "search-photo-image";
+        link.href = hit.eventHref;
+        const image = document.createElement("img");
+        image.src = hit.image;
+        image.alt = hit.caption;
+        image.loading = "lazy";
+        image.decoding = "async";
+        link.append(image);
+        const source = document.createElement("a");
+        source.className = "search-photo-source";
+        source.href = hit.eventHref;
+        source.textContent = hit.eventTitle;
+        row.append(source);
+      } else {
+        link.href = hit.href;
+        link.textContent = hit.label;
       }
-      heading.textContent = visible ? `${title} (${visible})` : title;
-      more.textContent = `${visible ? "Vis flere omtaler" : "Vis omtaler"} (${hits.length - visible})`;
-      more.hidden = visible >= hits.length;
-      if (event) {
-        firstNewLink?.focus();
-        onExpand?.(visible);
-      }
+      list.append(row);
     }
-    more.addEventListener("click", appendBatch);
-    appendBatch();
-    results.append(heading, list, more);
+    results.append(heading, list);
   }
 
   async function search() {
@@ -282,19 +265,15 @@
       seen.add(key);
       return true;
     });
-    const initialText = Math.min(pageHits.length, photos.length ? Math.floor(photos.length / 9) : 24);
-    function showResultCount(visibleText) {
-      const total = visibleText + photos.length;
-      status.textContent = total ? `${total === 1 ? "1 resultat" : `${total} resultater`} for “${query}”.` : `Ingen resultater for “${query}”.`;
-      if (files.some((file) => file.status === "rejected")) {
-        status.append(" Nogle billedoplysninger kunne ikke hentes.");
-      } else if (bodyParts.length && !photos.length) {
-        status.append(" Der er endnu ingen billedtræffere med det søgeord.");
-      }
+    const total = photos.length + pageHits.length;
+    status.textContent = total ? `${total === 1 ? "1 resultat" : `${total} resultater`} for “${query}”.` : `Ingen resultater for “${query}”.`;
+    if (files.some((file) => file.status === "rejected")) {
+      status.append(" Nogle billedoplysninger kunne ikke hentes.");
+    } else if (bodyParts.length && !photos.length) {
+      status.append(" Der er endnu ingen billedtræffere med det søgeord.");
     }
     renderGroup("Billeder", photos, {photos: true});
-    renderGroup("Tekstresultater", pageHits, {initial: initialText, onExpand: showResultCount});
-    showResultCount(initialText);
+    renderGroup("Tekstresultater", pageHits);
   }
   search();
 })();
