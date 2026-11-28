@@ -1767,6 +1767,38 @@ function linkFilmImages() {
   }
 }
 
+function fitRequestedFilmPanels() {
+  const tables = [...archiveContent.querySelectorAll(":scope > table.ramme")];
+  const [first, second] = tables;
+  const competition = /^\/dunst\/film\/06_02_01_transamerica\/transamerica_0[12]\.html$/.test(archivePath);
+  const photoPanel = archivePath === "/dunst/film/from_scratch/index.html" || archivePath === skidtFilmPath;
+  const zulu = document.body.classList.contains("zulu-bingo-page");
+  if (!competition && !photoPanel && !zulu) return;
+
+  const image = (competition ? second : first)?.querySelector("img");
+  if (!image) return;
+  if (zulu) {
+    const fitPressBox = () => {
+      const width = image.getBoundingClientRect().width;
+      if (width) archiveGallery.style.setProperty("--zulu-press-width", `${width}px`);
+    };
+    new ResizeObserver(fitPressBox).observe(image);
+    fitPressBox();
+    return;
+  }
+  const fit = () => {
+    const imageWidth = image.naturalWidth || Number(image.getAttribute("width"));
+    if (!imageWidth) return;
+    image.closest("td")?.classList.add("film-fitted-picture");
+    for (const table of competition ? [first, second] : [first]) {
+      table.classList.add("film-fitted-panel");
+      table.style.setProperty("--film-panel-width", `${imageWidth + 2}px`);
+    }
+  };
+  if (!image.complete) image.addEventListener("load", fit, {once: true});
+  fit();
+}
+
 function groupMusicIntro() {
   if (categoryFront !== "music-front") return;
   const boxes = [...archiveContent.querySelectorAll(":scope > .box_1x1")];
@@ -2058,12 +2090,13 @@ async function showPlayingTourist() {
     .replace("udstillings dukke i butik på Strædet, KBH.", "udstillingsdukke i en butik på Strædet i København.") || "";
   const slideshow = document.createElement("section");
   slideshow.className = "playing-slideshow";
-  const heading = document.createElement("h1");
-  heading.className = "bar playing-title";
-  heading.append(document.createTextNode("Playing tourist"));
+  const heading = document.createElement("header");
+  heading.className = "playing-title";
+  const title = document.createElement("h1");
+  title.textContent = "Playing Tourist";
   const date = document.createElement("time");
   date.textContent = slideTable?.rows[0]?.cells[1]?.textContent.trim().replace("August", "august") || "";
-  heading.append(date);
+  heading.append(title, date);
   const figure = document.createElement("figure");
   const animatedImage = document.createElement("img");
   animatedImage.src = archiveAsset(`${base}vindue_01.jpg`).href;
@@ -3689,6 +3722,7 @@ async function showMain() {
   const source = archivePath === "/dunst/abroad/2003/03_11_15_shadow_people/index.html"
     ? archiveAsset("/dunst/abroad/2003/03_11_15_shadow_people/shadow_people_01.html")
     : archiveRecord?.main ? new URL(archiveRecord.main, location.href) : archiveAsset(archivePath);
+  if (categoryFront === "film-front") source.search = archiveVersionQuery;
   const { doc, url } = await readLegacyPage(source);
   archiveContent.replaceChildren(rewriteContent(doc.body, url));
   if (partyHeading) {
@@ -3990,6 +4024,7 @@ async function showMain() {
   adjustKunstIDunst();
   sizeArchiveTables();
   markArchiveDates();
+  fitRequestedFilmPanels();
   enhanceCrossDress();
   foldSkoegeredenLineup();
   enhanceSabaahFlyers();
@@ -4074,6 +4109,38 @@ async function showMain() {
   spaceArchiveBoxes(archiveContent);
   if (archivePath.startsWith("/dunst/02_parties/")) await window.DunstPartyCaptions?.apply(archivePath);
   if (archivePath.startsWith("/dunst/recommends/")) await window.DunstRecommendsCaptions?.apply(archivePath);
+}
+
+async function focusSearchPhoto() {
+  const photoPath = archiveParams.get("photo");
+  if (!photoPath) return;
+  const image = [...document.querySelectorAll(".page img[src]")].find((item) =>
+    new URL(item.src, location.href).pathname === photoPath);
+  if (!image) return;
+  image.loading = "eager";
+  await image.decode().catch(() => {});
+  image.classList.add("archive-search-photo-target");
+  image.tabIndex = -1;
+  image.focus({preventScroll: true});
+  const reveal = () => image.scrollIntoView({block: "start", behavior: "instant"});
+  reveal();
+
+  // Lazy photos above the result can move its row after the first scroll.
+  const watch = new ResizeObserver(() => {
+    const {top, bottom} = image.getBoundingClientRect();
+    if (top >= window.innerHeight - 100 || bottom <= 100) reveal();
+  });
+  watch.observe(image.closest(".page"));
+  const interaction = new AbortController();
+  const stop = () => {
+    watch.disconnect();
+    interaction.abort();
+    clearTimeout(settleTimer);
+  };
+  const settleTimer = setTimeout(stop, 3000);
+  for (const event of ["wheel", "pointerdown", "keydown"]) {
+    window.addEventListener(event, stop, {passive: true, signal: interaction.signal});
+  }
 }
 
 function spaceArchiveBoxes(container) {
@@ -4590,6 +4657,7 @@ if (archivePath === "/dunst/01_performere/23_nuclear_family/video_01.html") {
       const memorial = memorialProfiles.get(archivePath);
       if (memorial) archiveContent.prepend(createPerformerMemorial(memorial));
       compactImageCaptionSpacing(document.querySelector(".page"));
+      return focusSearchPhoto();
     })
     .catch((error) => { archiveContent.textContent = error.message; });
 }

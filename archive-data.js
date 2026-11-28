@@ -6936,6 +6936,38 @@ window.DUNST_ARCHIVE_DATA = {
         ]
       },
       {
+        "image": "/dunst/02_parties/fest_06_lefreak/02_11_16_tissemand_02.jpg",
+        "url": "https://dunst.dk/dunst/02_parties/fest_06_lefreak/index.html",
+        "alt": "Fra performanceserien til LeFreak.",
+        "detail_lines": [
+          "Fra performanceserien til LeFreak."
+        ]
+      },
+      {
+        "image": "/dunst/02_parties/fest_06_lefreak/02_11_16_tissemand_03.jpg",
+        "url": "https://dunst.dk/dunst/02_parties/fest_06_lefreak/index.html",
+        "alt": "Fra performanceserien til LeFreak.",
+        "detail_lines": [
+          "Fra performanceserien til LeFreak."
+        ]
+      },
+      {
+        "image": "/dunst/02_parties/fest_06_lefreak/02_11_16_tissemand_04.jpg",
+        "url": "https://dunst.dk/dunst/02_parties/fest_06_lefreak/index.html",
+        "alt": "Dennis Agerblad optræder til LeFreak.",
+        "detail_lines": [
+          "Dennis Agerblad optræder til LeFreak."
+        ]
+      },
+      {
+        "image": "/dunst/02_parties/fest_06_lefreak/02_11_16_tissemand_05.jpg",
+        "url": "https://dunst.dk/dunst/02_parties/fest_06_lefreak/index.html",
+        "alt": "Fra performanceserien til LeFreak.",
+        "detail_lines": [
+          "Fra performanceserien til LeFreak."
+        ]
+      },
+      {
         "image": "/dunst/02_parties/fest_06_lefreak/lefreak_dennis_03.jpg",
         "url": "https://dunst.dk/dunst/02_parties/fest_06_lefreak/lefreak_15.html",
         "alt": "",
@@ -17218,7 +17250,23 @@ window.DUNST_ARCHIVE_DATA = {
   "/dunst/film/index.html": {
     "main": "/dunst/film/film.html",
     "main_lines": [
-      "Film/ TV/ Video Skøre ideer er der rigeligt af. Men vi mangler i den grad folk med teknisk kunnen. Fotografer, klippere og lydteknikere står derfor øverst på vores ønskeliste. For det er kun med jeres hjælp, at en god idé kan realiseres. Har du lyst til at blive en del af et fantasifuldt og udknaldet produktionsteam, skriv da til kanal(a)dunst.dk Video Online Se de forskellige dunst videoklip på video.google.com 15. November 2006 6 dunstere medvirker i filmen Øjet i Natten Februar 2006 Konkurrencen om 10 billetter til filmen TRANSAMERICA er slut Se vinderne 28. September 2005 Se Dennis Agerblad og Delores i en film om Missundelse 2004 & 2005 dunst musik videoer 27. Maj 2005 TV2-Lorry Brunch Puta, Dennis Agerblad & Hairwerk synger en sang og fortæller om dunst. 4. August 2004 Playing Tourist Miss Fish & Dennis Agerblad leger turister i Danmark. 3. Februar 2004 Zulu Bingo dunst blev inviteret til at medvirke som publikum til Zulu Bingo på TV2-Zulu. CGLFF 2004 Ramonas Rejse En film om Ramona Macho. CGLFF 2002 From Scratz En film om Knud Vesterskov. kanal dunst 2003-04 kanal dunst Producerede 6 x 27 min. udsendelser. Film & Fest 20. September 2003 Når skidt kommer til ære 1: \"Heat Swede\" dunst på skiferie 2: \"The Legend of Leigh Bowery\" 3: \"I Like to watch\" musik video af Cris Corda. 2002 & 2003 dunst Bio En HOMO-Biograf som kørte hver onsdag i ca. 2 år. 16. August 2002 TV2-NYHEDERNE Om dunst i priden."
+      "dunst musikvideoer dunst musikvideoer",
+      "Film/ TV/ Video Skøre ideer er der rigeligt af. Men vi mangler i den grad folk med teknisk kunnen. Fotografer, klippere og lydteknikere står derfor øverst på vores ønskeliste. For det er kun med jeres hjælp, at en god idé kan realiseres. Har du lyst til at blive en del af et fantasifuldt og udknaldet produktionsteam, skriv da til kanal(a)dunst.dk",
+      "Julekalender 2009 Julekalender",
+      "Øjet i natten 15. november 2006 6 dunstere medvirker i filmen Øjet i Natten",
+      "Filmkonkurrence Februar 2006 Konkurrencen om 10 billetter til filmen TRANSAMERICA er slut Se vinderne",
+      "Video Marathon 28. september 2005 Se Dennis Agerblad og Delores i en film om Missundelse",
+      "Brunch 27. maj 2005 TV2-Lorry Brunch Puta, Dennis Agerblad & Hairwerk synger en sang og fortæller om dunst.",
+      "reklamefilm for COMA fest 4. august 2004 Playing Tourist Miss Fish & Dennis Agerblad leger turister i Danmark.",
+      "Zulu Bingo 3. februar 2004 Zulu Bingo dunst blev inviteret til at medvirke som publikum til Zulu Bingo på TV2-Zulu.",
+      "Filmfestival 2004 Filmfestival 2004 Ramonas rejse – en film om Ramona Macho.",
+      "Ramonas rejse 2004 Ramonas rejse",
+      "Filmfestival 2002 From Scratz En film om Knud Vesterskov.",
+      "Kanal dunst 2003–04 kanal dunst Producerede 6 x 27 min. udsendelser.",
+      "Cinamateket 20. september 2003 Når skidt kommer til ære 1: \"Heat Swede\" dunst på skiferie 2: \"The Legend of Leigh Bowery\" 3: \"I Like to watch\" musik video af Cris Corda.",
+      "Når skidt kommer til ære 20. september 2003 Når skidt kommer til ære",
+      "dunst bio 2002 & 2003 dunst Bio En HOMO-Biograf som kørte hver onsdag i ca. 2 år.",
+      "TV 2 nyhederne 16. august 2002 TV2-NYHEDERNE Om dunst i priden."
     ],
     "gallery": []
   },

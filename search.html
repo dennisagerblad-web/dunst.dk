@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+  <meta name="description" content="dunsts arkiv med performances, fester, film, musik og queer undergrundskultur.">
+  <link rel="icon" href="/favicon.ico">
+  <meta name="robots" content="noindex, follow">
+  <title>Søg i dunsts arkiv | dunst</title>
+  <link rel="stylesheet" href="style.css?v=20261128-search-gallery">
+  <script src="preview-data.js?v=20261121-source-links" defer></script>
+  <script src="recommends-data.js?v=20261121-profiles-abroad" defer></script>
+  <script src="pispis-login.js?v=20261121-calendar" defer></script>
+  <script src="menu.js?v=20261124-search" defer></script>
+  <script src="archive-data.js?v=20261128-search-gallery" defer></script>
+  <script src="ga4.js?v=20261121-headline" data-site="dunst.dk" data-measurement-id="G-J791Y5438V" defer></script>
+  <script src="reviewed-profile-photos.js?v=20261121-gina-performer" defer></script>
+  <script src="search.js?v=20261128-search-gallery-2" defer></script>
+</head>
+<body class="search-page">
+<div class="layout">
+  <aside class="sidebar" id="site-menu" aria-label="Dunst-menu">
+    <div class="drawer-head">
+      <a class="brand" href="index.html" aria-label="Dunst – forside"><img src="/dunst/0/images/dunst_logo_20.jpg" width="170" height="100" alt="dunst"></a>
+      <button id="menu-close" class="drawer-close" type="button">Luk</button>
+    </div>
+    <nav id="full-menu" aria-label="Dunsts nuværende menu"></nav>
+  </aside>
+  <div id="menu-backdrop" class="menu-backdrop" hidden></div>
+  <div>
+    <header class="mobile-header">
+      <a class="brand" href="index.html" aria-label="Dunst – forside"><img src="/assets/dunst-logo-mobile.png" width="1200" height="400" alt="dunst"></a>
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-controls="site-menu" aria-expanded="false">Menu</button>
+    </header>
+    <div class="main-area"><main class="page">
+      <section class="archive-search" aria-labelledby="search-heading">
+        <h1 id="search-heading">Søg i dunsts arkiv</h1>
+        <div class="search-body">
+          <form class="archive-search-form" action="search.html" role="search" aria-label="Søg i arkivet">
+            <label class="visually-hidden" for="archive-search-query">Søgeord</label>
+            <input id="archive-search-query" name="q" type="search" placeholder="Søgeord" maxlength="120" required>
+            <button type="submit">Søg</button>
+          </form>
+          <p class="search-status" id="search-status" role="status">Søg efter en performer, et arrangement eller et ord fra arkivet.</p>
+          <div class="search-results" id="search-results"></div>
+          <noscript><p>Du skal slå JavaScript til for at søge i arkivet.</p></noscript>
+        </div>
+      </section>
+    </main></div>
+  </div>
+</div>
+</body>
+</html>

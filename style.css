@@ -363,7 +363,9 @@ details[open] > summary::after { transform: rotate(180deg); }
 .playing-option span { margin-top: 5px; }
 .playing-quicktime { align-self: center; }
 .playing-quicktime img { display: block; width: 88px; height: 31px; }
-.playing-title { width: min(100%, 860px); margin: 0 auto var(--box-gap); border: 1px solid var(--purple); }
+.playing-title { width: min(100%, 860px); margin: 0 auto var(--box-gap); color: #fff; text-align: center; }
+.playing-title h1 { margin: 0; font-size: var(--page-title-size); line-height: var(--headline-line-height); }
+.playing-title time { display: block; margin-top: 2px; font-size: var(--headline-date-size); }
 .playing-videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); justify-content: center; gap: var(--box-gap); max-width: 860px; margin: 0 auto var(--box-gap); }
 .playing-videos > :is(iframe, .playing-video-link) { display: block; width: 100%; min-width: 0; aspect-ratio: 16 / 9; border: 0; background: #000; }
 .playing-video-link { position: relative; overflow: hidden; }
@@ -758,7 +760,7 @@ details[open] > summary::after { transform: rotate(180deg); }
 .archive-detail .archive-gallery .gallery-single .media-card img { padding: 0; }
 .skidt-film-page .archive-content > table.ramme { width: 100% !important; }
 .skidt-film-page .archive-content > table.ramme tr:first-child .head:last-child { text-align: right; }
-.skidt-copy-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; padding: 8px; text-align: left; }
+.skidt-copy-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; padding: 8px; text-align: left; }
 .skidt-copy { min-width: 0; }
 .skidt-video-card { --caption-card-width: 560px; width: min(100%, 560px); border: 1px solid var(--purple); }
 .skidt-video-card > a { display: block; padding: 4px var(--box-inset) var(--caption-bottom); text-align: center; }
@@ -767,6 +769,15 @@ details[open] > summary::after { transform: rotate(180deg); }
 .dunst-bio-page .archive-content img[align="left"] { margin: 4px 14px 10px 0; }
 .dunst-bio-page .archive-content img[align="right"] { margin: 4px 0 10px 14px; }
 .film-festival-page .archive-content > table.ramme:first-of-type { width: min(100%, 800px) !important; }
+body.film-archive .archive-content > table.ramme.film-fitted-panel {
+  width: min(100%, var(--film-panel-width)) !important;
+  table-layout: fixed;
+}
+.film-fitted-panel td:not(.archive-date) { white-space: normal; }
+.film-fitted-panel td.film-fitted-picture { padding: 0 !important; }
+.archive-content .film-fitted-picture > img { display: block; width: 100%; margin: 0; }
+.zulu-bingo-page .press-mentions { width: min(100%, var(--zulu-press-width, 446px)); }
+.zulu-bingo-page .press-mentions h2 { color: #000; }
 :is(.film-festival-2004, .ramonas-rejse-page) .archive-content > table.film-image-panel.ramme:first-of-type { width: min(100%, 452px) !important; table-layout: fixed; }
 .ramonas-rejse-page .archive-content .film-image-panel tr:has(> .ramona-film-heading) { display: table-row; }
 .ramonas-rejse-page .archive-content .film-image-panel .ramona-film-heading { width: 100%; padding: 0; border-bottom: 0; }
@@ -1129,6 +1140,64 @@ body.calendar-archive::before {
 .drawer-head { position: relative; flex: none; }
 .sidebar > #full-menu { display: flex; flex: 1 0 auto; flex-direction: column; }
 .drawer-close { display: none; }
+:is(.archive-search-form, .activist-entry) {
+  --entry-height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 400 var(--menu-link-size)/1.25 Verdana, Arial, sans-serif;
+}
+:is(.archive-search-form, .activist-entry) :is(input, button) {
+  height: var(--entry-height);
+  border: 1px solid var(--blue);
+  border-radius: 0;
+  font: inherit;
+}
+:is(.archive-search-form, .activist-entry) input {
+  min-width: 0;
+  padding: 2px 5px;
+  appearance: none;
+  background: #fff;
+  color: #000;
+}
+.archive-search-form input { flex: 1; }
+.archive-search-form input::placeholder { color: #666; opacity: 1; }
+:is(.archive-search-form, .activist-entry) button {
+  flex: none;
+  width: max(48px, 4em);
+  padding: 2px 6px;
+  background: var(--cream);
+  color: var(--purple);
+  font-weight: 700;
+  cursor: pointer;
+}
+.menu-search { padding: 6px calc(var(--menu-inset) + 6px) 8px; }
+.archive-search { max-width: 700px; margin-inline: auto; }
+.archive-search h1 { margin: 0 0 14px; font-size: var(--page-title-size); line-height: var(--headline-line-height); }
+.search-status { margin-block: 12px 0; }
+.search-results h2 { margin: 20px 0 0; font-size: 1.1em; }
+.search-results ul { list-style: none; margin: 0; padding: 0; }
+.search-results a { color: #7e007e; overflow-wrap: anywhere; }
+.search-text-list li { padding-block: 9px; border-bottom: 1px solid #ddd; }
+.search-results .search-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 130px), 1fr));
+  gap: 14px 10px;
+  margin-block-start: 6px;
+}
+.search-photo-grid li { min-width: 0; }
+.search-photo-image { display: block; }
+.archive-search-photo-target { scroll-margin-block: 84px 12px; }
+.archive-search-photo-target:focus { outline: 2px solid var(--purple); outline-offset: 2px; }
+.search-photo-image img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.search-results .search-photo-source {
+  color: var(--purple);
+  display: block;
+  padding-block: 4px;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.search-results button { margin-top: 10px; padding: 5px 10px; border: 1px solid var(--purple); background: var(--blue); color: #111; font: inherit; cursor: pointer; }
 .menu-group { border-top: 1px solid #87e3fc; }
 .menu-group.newsletter-group { border-bottom: 1px solid #87e3fc; }
 .menu-group.newsletter-group + .menu-group { border-top: 0; }
@@ -1210,32 +1279,20 @@ body.calendar-archive::before {
 .home-utility-box h2 { margin: 0; padding: 5px; background: var(--blue); border-bottom: 1px solid var(--purple); color: #000; font-size: 14px; line-height: 1.3; }
 .menu-activist { margin: 16px var(--menu-inset) 10px; }
 .menu-activist.home-utility-box h2 { font-size: var(--menu-link-size); }
-.activist-entry { display: flex; gap: 6px; align-items: center; padding: 5px; background: #fff; }
-.pispis-field { position: relative; flex: 1 1 auto; min-width: 0; font: 400 var(--menu-link-size)/1.25 Verdana, Arial, sans-serif; }
-.pispis-field input {
-  display: block;
-  width: 100%;
-  min-height: 28px;
-  padding: 2px 5px;
-  border: 1px solid var(--blue);
-  border-radius: 0;
-  background: var(--cream);
-  color: #000;
-  font: inherit;
-}
-.pispis-field input[aria-invalid="true"] { background: #fff; }
+.activist-entry { padding: 5px; background: #fff; }
+.pispis-field { position: relative; flex: 1 1 auto; min-width: 0; }
+.pispis-field input { display: block; width: 100%; }
 .pispis-hint {
   position: absolute;
   inset: 0 6px;
   display: flex;
   align-items: center;
   overflow: hidden;
-  color: #b5b5b5;
+  color: #666;
   pointer-events: none;
   white-space: pre;
 }
 .pispis-hint-typed { visibility: hidden; }
-.activist-entry button { display: inline-flex; flex: none; align-items: center; padding: 2px 6px; border: 1px solid var(--blue); background: #fff; color: #000; font: 700 var(--menu-link-size)/1.25 Verdana, Arial, sans-serif; cursor: pointer; }
 .tunga-box { padding: 4px; background: #000; }
 .home-utility.tunga-box { width: 130px; }
 .tunga-box a { color: #ffffcc; font-weight: 400; }
@@ -1434,14 +1491,13 @@ body.pispis-preview::before {
   }
 
   .menu-link { padding-block: 0; line-height: 1.25; white-space: normal; }
+  :is(.archive-search-form, .activist-entry) { --entry-height: 42px; }
   .menu-expander { width: 48px; font-size: 22px; }
   .menu-child, .menu-year { min-height: 44px; padding-block: 8px; font-size: 17px; white-space: normal; overflow-wrap: anywhere; }
   .menu-attribution { font-size: 16px; }
   .menu-statistics { min-height: 44px; font-size: 16px; }
   .home-utility { width: min(100%, 240px); font-size: 16px; }
   .home-utility-box h2 { font-size: 16px; }
-  .pispis-field input { min-height: 42px; }
-  .activist-entry button { min-height: 42px; padding: 4px 10px; }
   .dunst-dims { width: 28px; }
   .archive-content .ramme tr:has(> .head):not(.archive-headline-row) { display: flex; flex-wrap: wrap; }
   .press-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 8px; }

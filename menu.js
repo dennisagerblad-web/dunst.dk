@@ -85,6 +85,17 @@ function menuAnchor(item, className, activePath = currentArchivePath) {
 
 const menuRoot = document.getElementById("full-menu");
 const menuSidebar = document.getElementById("site-menu");
+const menuSearch = document.createElement("form");
+menuSearch.className = "archive-search-form menu-search";
+menuSearch.action = "search.html";
+menuSearch.setAttribute("role", "search");
+menuSearch.setAttribute("aria-label", "Søg i menuen");
+menuSearch.innerHTML = `
+  <label class="visually-hidden" for="menu-search-query">Søgeord</label>
+  <input id="menu-search-query" name="q" type="search" placeholder="Søgeord" maxlength="120" required>
+  <button type="submit">Søg</button>`;
+menuRoot.append(menuSearch);
+
 const isPlainClick = (event) => event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
 let savedMenuScroll;
 try { savedMenuScroll = JSON.parse(sessionStorage.getItem("dunst-menu-scroll") || "null"); } catch {}
