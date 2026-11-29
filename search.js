@@ -70,6 +70,7 @@
     pages.set(path, {path, title, lines, gallery: record?.gallery || [], date: datedPage ? archiveDate(path, lines) : ""});
   }
 
+  const performerNames = [];
   for (const section of orderedMenu) {
     const category = menuLabel(section.label);
     const sectionPath = publicPath(section.url);
@@ -79,6 +80,9 @@
       const title = /^\d/.test(item.label) && ["The press", "Newsletter"].includes(category)
         ? `${category} ${item.label}` : item.label;
       addPage(path, title);
+      if (sectionPath === performanceHomePath && /^\/dunst\/01_performere\/\d+_/.test(path)) {
+        performerNames.push(title);
+      }
     }
   }
   for (const item of recommends.items) addPage(item.path, item.label);
@@ -93,8 +97,63 @@
   }
   for (const guest of archive["/dunst/01_performere/guests/index.html"]?.gallery || []) {
     const name = guest.detail_lines?.[0];
+    if (!name) continue;
+    performerNames.push(name);
     addPage(publicPath(guest.url), name === "Trine Syberg" ? "ZenRapKat" : name);
   }
+
+  // These pieces were checked against the archive. The artist is a subject of the
+  // article, interview or review, rather than a name in a byline, lineup or caption.
+  const personArticles = [
+    ["Alexis", "Så kan I godt tage pocketkameraet frem · Panbladet", "/dunst/press/2004/04_09_01_alexis/04_09_01_alexis.html"],
+    ["Dennis Agerblad", "At lære sin rolle · Panbladet", "/dunst/press/2003/03_04_01_straight_dennis/03_04_01_straight_dennis.html"],
+    ["Dennis Agerblad", "Interview om straight acting · P1", "/dunst/press/2003/03_04_26_p1_/03_04_26_p1.html"],
+    ["Di-Laila", "Di-Lailas Music Award", "/dunst/press/2003/03_03_01_free/03_free.html"],
+    ["Djuna Barnes", "Ama’r pigen der fandt sin hylde · Panbladet", "/dunst/press/2004/04_05_01_djuna_pan/04_05_01_djuna.html"],
+    ["Djuna Barnes", "Djuna Barnes · Dansk DJ", "/dunst/press/2003/03_05_04_dk_radio/djuna_barnes_dk_radio.html"],
+    ["Djuna Barnes", "Det hemmelige selskab · uddrag om Djuna Barnes", "/dunst/press/2004/04_03_01_dj_djuna/04_03_01_dj_djuna.html"],
+    ["Hairwerk", "Nyt hår – ja tak! · Panbladet", "/dunst/press/2005/05_05_01_pan/hairwerk_pan.html"],
+    ["Hairwerk", "Styling: Salami-make-up · Citadel", "/dunst/press/2004/04_02_01_citadel_mode/04_02_01_citadel_mode.html"],
+    ["DJ Ipek", "Flydende grænser · Panbladet", "/dunst/press/2005/05_06_01_pan_habibi/pan_habibi.html"],
+    ["Knud Vesterskov", "Kong Knud holdte hof", "/dunst/press/2002/02_11_01_filmhuset/02_11_01_filmhuset.html"],
+    ["Knud Vesterskov", "Kritikeren: Husk skyggesiden · Berlingske", "/dunst/press/2003/03_08_15_knud_berlingske/03_08_15_knud_berlingske.html"],
+    ["Lene Leth Lebbe", "En spiselig lebbe · Panbladet", "/dunst/press/2005/05_02_01_lene_pan/lene_pan.html"],
+    ["Miss Fish", "Betragtninger fra en følsom fisk · Panbladet", "/dunst/press/2003/03_04_01_straight_fish/03_04_01_straight_fish.html"],
+    ["Puta", "Indlæringsvanskeligheder · Panbladet", "/dunst/press/2004/04_puta_pan/04_puta_pan.html"],
+    ["Ramona Macho", menuLabel(ramonaFilm.label), ramonaFilmPath],
+    ["Ramona Macho", "Ramona Unplugged II · Panbladet", "/dunst/press/2003/03_02_01_ramona_pan/03_02_01_ramona.html"],
+    ["Tove Hansen", "Dragende damer · portræt af Tove Hansen", "/dunst/press/2006/06_02_01_tove_hansen/06_02_01_panbladet.html"],
+    ["Zanne Bizze", "Fuck parforholdet · Panbladet", "/dunst/press/2003/03_03_01_zanne/03_03_01_zanne.html"],
+  ];
+  const personAliases = {
+    "Alexis": ["Alexis Dragby"],
+    "Delores Düshess": ["Delores Lakua Düshess", "Delores Düchess Lacour", "Delores Düshess Lacour"],
+    "Dennis Agerblad": ["Agerblad"],
+    "Di-Laila": ["Dilaila", "Di-Laila Delish"],
+    "Djuna Barnes": ["Maria Gerhardt", "Maria Gerhard"],
+    "DJ Ipek": ["Ipek"],
+    "Grr-it": ["Gritt", "Grrr-it", "Gritt Uldahl", "Gritt Uldall-Jessen", "Gritt Uldal-Jessen"],
+    "Hairwerk": ["Hairværk", "Tommy Holbech"],
+    "Johnny Warehouse": ["Warehouse", "Johnny Warehous"],
+    "Knud Vesterskov": ["Vesterskov"],
+    "Lene Leth Lebbe": ["Leth Lebbe", "Lebbe"],
+    "Miss Fish": ["Fish", "Jørgen Callesen"],
+    "O.T.B.": ["OTB"],
+    "Ramona Macho": ["Bo Hagen Clausen"],
+    "The Thom": ["Thom"],
+    "Tina Trasch": ["Tina Trash"],
+    "Trine Syberg": ["ZenRapKat"],
+  };
+  const djNames = ["Carsten Sparwath", "Minimal Martin", "Nikolaj Tange Lange", "Oli Viagra", "Rosa Lux"];
+  const personNames = new Set([...performerNames, ...djNames, ...personArticles.map(([name]) => name)]);
+  const commonNamePrefixes = new Set(["the", "miss", "dj", "sode"]);
+  const matchesName = (value) => {
+    const name = normalize(value);
+    return name === phrase ||
+      (!commonNamePrefixes.has(phrase) && name.startsWith(`${phrase} `));
+  };
+  const searchedPeople = new Set([...personNames].filter((name) =>
+    matchesName(name) || (personAliases[name] || []).some(matchesName)).map(normalize));
 
   const eventsByFolder = new Map();
   for (const page of pages.values()) {
@@ -148,11 +207,12 @@
   }
 
   function findPages() {
-    const filmTitle = {key: ramonaFilmPath, label: menuLabel(ramonaFilm.label), href: menuDestination(ramonaFilm.url)};
-    if (phrase === "ramonas rejse") return [filmTitle];
-    if (["ramona", "ramona macho"].includes(phrase)) {
-      const review = "/dunst/press/2003/03_02_01_ramona_pan/03_02_01_ramona.html";
-      return [filmTitle, {key: review, label: "Ramona Unplugged II · Panbladet", href: route(review)}];
+    if (phrase === "ramonas rejse") {
+      return [{key: ramonaFilmPath, label: menuLabel(ramonaFilm.label), href: menuDestination(ramonaFilm.url)}];
+    }
+    if (searchedPeople.size) {
+      return personArticles.filter(([name]) => searchedPeople.has(normalize(name)))
+        .map(([, label, path]) => ({key: path, label, href: route(path)}));
     }
     return [...pages.values()].flatMap((page) => {
       const title = normalize(page.title);
