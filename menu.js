@@ -336,6 +336,35 @@ statisticsButton.addEventListener("click", () => {
 });
 menuRoot.append(activistBox, attribution, statisticsButton);
 
+for (const field of document.querySelectorAll('.archive-search-form input[type="search"], .activist-entry input[type="text"]')) {
+  let wrapper = field.closest(".pispis-field");
+  if (!wrapper) {
+    wrapper = document.createElement("div");
+    field.replaceWith(wrapper);
+    wrapper.append(field);
+  }
+  wrapper.classList.add("clearable-input");
+
+  const clear = document.createElement("button");
+  clear.className = "clear-input-button";
+  clear.type = "button";
+  clear.setAttribute("aria-label", field.type === "search" ? "Ryd søgefeltet" : "Ryd feltet");
+  clear.textContent = "×";
+  wrapper.append(clear);
+
+  const update = () => { clear.hidden = field.value.length === 0; };
+  update();
+  field.addEventListener("focus", update);
+  field.addEventListener("input", update);
+  field.form.addEventListener("reset", () => queueMicrotask(update));
+  clear.addEventListener("pointerdown", (event) => event.preventDefault());
+  clear.addEventListener("click", () => {
+    field.value = "";
+    field.focus({preventScroll: true});
+    field.dispatchEvent(new Event("input", {bubbles: true}));
+  });
+}
+
 const simpleFront = orderedMenu.find((section) => !section.children.length &&
   new URL(section.url).pathname === currentArchivePath);
 if (simpleFront) {

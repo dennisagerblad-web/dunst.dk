@@ -952,10 +952,15 @@ function pressYearRoute(year, articlePath) {
   return route.href;
 }
 
-function fitPressArticle(container) {
+function fitPressArticle(container, path = archivePath) {
   const table = container.querySelector(":scope > table");
   if (!table) return;
   table.classList.add("press-article-table");
+  if (path === "/dunst/press/2003/03_02_01_ramona_pan/03_02_01_ramona.html") {
+    table.style.setProperty("--press-article-width", "600px");
+    table.style.tableLayout = "fixed";
+    return;
+  }
   const images = [...table.querySelectorAll("img")];
   const copyLength = table.textContent.replace(/\s+/g, " ").trim().length;
   const fit = () => {
@@ -1091,7 +1096,7 @@ async function showPressYear(year) {
     updateRomeoArticle(article, path);
     markArchiveDates(article);
     if (path === "/dunst/press/2005/05_05_27_tv2-lorry_brunch/index.html") addTv2BrunchVideo(article);
-    fitPressArticle(article);
+    fitPressArticle(article, path);
     for (const link of links.querySelectorAll("a[href]")) {
       if (new URL(link.href, location.href).searchParams.get("article") === path) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");

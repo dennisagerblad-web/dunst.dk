@@ -1160,7 +1160,9 @@ body.calendar-archive::before {
   background: #fff;
   color: #000;
 }
-.archive-search-form input { flex: 1; }
+.clearable-input { position: relative; flex: 1 1 auto; min-width: 0; }
+.clearable-input > input { display: block; width: 100%; }
+.clearable-input > .clear-input-button { display: none; }
 .archive-search-form input::placeholder { color: #666; opacity: 1; }
 :is(.archive-search-form, .activist-entry) button {
   flex: none;
@@ -1491,6 +1493,24 @@ body.pispis-preview::before {
 
   .menu-link { padding-block: 0; line-height: 1.25; white-space: normal; }
   :is(.archive-search-form, .activist-entry) { --entry-height: 42px; }
+  .clearable-input > input::-webkit-search-cancel-button { display: none; }
+  .clearable-input:focus-within:has(> .clear-input-button:not([hidden])) > input { padding-inline-end: 42px; }
+  .clearable-input:focus-within > .clear-input-button:not([hidden]) {
+    position: absolute;
+    inset-block: 1px;
+    inset-inline-end: 1px;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #650065;
+    font-size: 24px;
+    line-height: 1;
+  }
+  .clearable-input > .clear-input-button:focus-visible { outline-offset: -3px; }
   .menu-expander { width: 48px; font-size: 22px; }
   .menu-child, .menu-year { min-height: 44px; padding-block: 8px; font-size: 17px; white-space: normal; overflow-wrap: anywhere; }
   .menu-attribution { font-size: 16px; }
