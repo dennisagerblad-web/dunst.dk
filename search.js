@@ -33,8 +33,8 @@
   const ramonaFilm = orderedMenu.flatMap((section) => section.children)
     .find((item) => item.url && normalize(item.label) === "ramonas rejse");
   const ramonaFilmPath = publicPath(ramonaFilm.url);
-  const isArticle = (path) => path === ramonaFilmPath ||
-    /^\/dunst\/press\/\d{4}\/.+/.test(path) && !/^\/dunst\/press\/\d{4}\/index\.html$/.test(path) ||
+  const isPressArticle = (path) => /^\/dunst\/press\/\d{4}\/(?!index\.html$).+/.test(path);
+  const isArticle = (path) => path === ramonaFilmPath || isPressArticle(path) ||
     path.startsWith("/nyhedsbrev/gamle_nyheder/");
   const eventPath = /^\/dunst\/(02_parties|03_events|abroad|cafe|recommends|film|press|kunst|musik)\/.+\//;
   const monthNames = ["januar", "februar", "marts", "april", "maj", "juni", "juli", "august", "september", "oktober", "november", "december"];
@@ -124,8 +124,8 @@
     ["Lene Leth Lebbe", "En spiselig lebbe · Panbladet", "/dunst/press/2005/05_02_01_lene_pan/lene_pan.html"],
     ["Miss Fish", "Betragtninger fra en følsom fisk · Panbladet", "/dunst/press/2003/03_04_01_straight_fish/03_04_01_straight_fish.html"],
     ["Puta", "Indlæringsvanskeligheder · Panbladet", "/dunst/press/2004/04_puta_pan/04_puta_pan.html"],
-    ["Ramona Macho", menuLabel(ramonaFilm.label), ramonaFilmPath],
     ["Ramona Macho", "Ramona Unplugged II · Panbladet", "/dunst/press/2003/03_02_01_ramona_pan/03_02_01_ramona.html"],
+    ["Stimulundia", "Trash Transer i dræberstilletter · Citadel", "/dunst/press/2003/03_09_01_citadel/03_09_01_citadel.html"],
     ["Tove Hansen", "Dragende damer · portræt af Tove Hansen", "/dunst/press/2006/06_02_01_tove_hansen/06_02_01_panbladet.html"],
     ["Zanne Bizze", "Fuck parforholdet · Panbladet", "/dunst/press/2003/03_03_01_zanne/03_03_01_zanne.html"],
   ];
@@ -147,6 +147,7 @@
     "The Thom": ["Thom"],
     "Tina Trasch": ["Tina Trash"],
     "Trine Syberg": ["ZenRapKat"],
+    "Ulle Dulle": ["Ulle Dulle La Pepe"],
   };
   const djNames = ["Carsten Sparwath", "Minimal Martin", "Nikolaj Tange Lange", "Oli Viagra", "Rosa Lux"];
   const personNames = new Set([...performerNames, ...djNames, ...personArticles.map(([name]) => name)]);
@@ -254,10 +255,10 @@
       return [{key: ramonaFilmPath, label: menuLabel(ramonaFilm.label), href: menuDestination(ramonaFilm.url)}];
     }
     if (searchedPeople.size) {
-      return personArticles.filter(([name]) => searchedPeople.has(normalize(name)))
+      return personArticles.filter(([name, , path]) => searchedPeople.has(normalize(name)) && isPressArticle(path))
         .map(([, label, path]) => ({key: path, label, href: route(path)}));
     }
-    return [...pages.values()].flatMap((page) => {
+    return [...pages.values()].filter((page) => isPressArticle(page.path)).flatMap((page) => {
       const title = normalize(page.title);
       const titleMatches = matches(page.title);
       const sentence = titleMatches ? page.title : matchingSentence(page.lines);
@@ -297,6 +298,7 @@
       const score = priority + (names.includes(normalizedCaption) ? 6 :
         names.some((name) => normalizedCaption.startsWith(`${name} `)) ? 3 : 0);
       const page = original || relatedEvent || eventForPath(source.path) || source;
+      if (searchedPeople.has("ulle dulle") && page.path === "/dunst/recommends/2005/05_05_19_pause_01/index.html") return;
       const key = resultKey(page);
       const target = new URL(route(source.path), location.href);
       if (target.pathname.endsWith("/archive.html")) target.searchParams.set("photo", assetPath);

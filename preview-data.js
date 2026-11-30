@@ -614,7 +614,6 @@ window.DUNST_PREVIEW_DATA = {
         },
         {
           "label": "Delores Düshess LaCour",
-          "preserveLabel": true,
           "url": "https://dunst.dk/dunst/01_performere/24_delores/index.html",
           "color": null
         },
@@ -704,7 +703,7 @@ window.DUNST_PREVIEW_DATA = {
           "color": null
         },
         {
-          "label": "Søde Car O'lina",
+          "label": "Søde CAR O'lina",
           "url": "https://dunst.dk/dunst/01_performere/07_car-o-lina/index.html",
           "color": null
         },

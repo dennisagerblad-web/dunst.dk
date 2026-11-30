@@ -4731,7 +4731,7 @@ window.DUNST_RECOMMENDS = {
           "detail_lines": [
             "dunst recommends this event",
             "25. September 2004",
-            "Puta klonenerne Tennis Sladderblad & Søde Car O'lina."
+            "Puta klonenerne Tennis Sladderblad & Søde CAR O'lina."
           ]
         },
         {
@@ -4741,7 +4741,7 @@ window.DUNST_RECOMMENDS = {
           "detail_lines": [
             "dunst recommends this event",
             "25. September 2004",
-            "Puta klonenerne Stripling, Jensia Rullemarie & Søde Car O'lina."
+            "Puta klonenerne Stripling, Jensia Rullemarie & Søde CAR O'lina."
           ]
         },
         {
@@ -4861,7 +4861,7 @@ window.DUNST_RECOMMENDS = {
           "detail_lines": [
             "dunst recommends this event",
             "25. September 2004",
-            "Ramona Macho & Puta klonen Søde Car O'lina."
+            "Ramona Macho & Puta klonen Søde CAR O'lina."
           ]
         },
         {
@@ -5109,7 +5109,7 @@ window.DUNST_RECOMMENDS = {
           "detail_lines": [
             "dunst recommends this event",
             "25. September 2004",
-            "den lille Puta klon Søde Car O'lina med sin mor Puta klon Tennis Sladderblad."
+            "den lille Puta klon Søde CAR O'lina med sin mor Puta klon Tennis Sladderblad."
           ]
         },
         {
@@ -5119,7 +5119,7 @@ window.DUNST_RECOMMENDS = {
           "detail_lines": [
             "dunst recommends this event",
             "25. September 2004",
-            "Puta klonen Søde Car O'lina."
+            "Puta klonen Søde CAR O'lina."
           ]
         },
         {
@@ -5129,7 +5129,7 @@ window.DUNST_RECOMMENDS = {
           "detail_lines": [
             "dunst recommends this event",
             "25. September 2004",
-            "Puta klonen Søde Car O'lina laver show."
+            "Puta klonen Søde CAR O'lina laver show."
           ]
         },
         {
@@ -5139,7 +5139,7 @@ window.DUNST_RECOMMENDS = {
           "detail_lines": [
             "dunst recommends this event",
             "25. September 2004",
-            "Puta klonen Søde Car O'lina laver show."
+            "Puta klonen Søde CAR O'lina laver show."
           ]
         },
         {
@@ -5149,7 +5149,7 @@ window.DUNST_RECOMMENDS = {
           "detail_lines": [
             "dunst recommends this event",
             "25. September 2004",
-            "Puta klonenerne Søde Car O'lina & Tony Blairs Wife. Tissemanden hænger ud."
+            "Puta klonenerne Søde CAR O'lina & Tony Blairs Wife. Tissemanden hænger ud."
           ]
         },
         {
@@ -5314,7 +5314,7 @@ window.DUNST_RECOMMENDS = {
       "main_lines": [
         "dunst recommends this event",
         "25. September 2004",
-        "Puta klonen Søde Car O'lina."
+        "Puta klonen Søde CAR O'lina."
       ],
       "gallery": []
     },
@@ -5323,7 +5323,7 @@ window.DUNST_RECOMMENDS = {
       "main_lines": [
         "dunst recommends this event",
         "25. September 2004",
-        "Puta klonen Søde Car O'lina laver show."
+        "Puta klonen Søde CAR O'lina laver show."
       ],
       "gallery": []
     },
@@ -5332,7 +5332,7 @@ window.DUNST_RECOMMENDS = {
       "main_lines": [
         "dunst recommends this event",
         "25. September 2004",
-        "Puta klonen Søde Car O'lina laver show."
+        "Puta klonen Søde CAR O'lina laver show."
       ],
       "gallery": []
     },
@@ -5368,7 +5368,7 @@ window.DUNST_RECOMMENDS = {
       "main_lines": [
         "dunst recommends this event",
         "25. September 2004",
-        "Puta klonenerne Tennis Sladderblad & Søde Car O'lina."
+        "Puta klonenerne Tennis Sladderblad & Søde CAR O'lina."
       ],
       "gallery": []
     },
@@ -5377,7 +5377,7 @@ window.DUNST_RECOMMENDS = {
       "main_lines": [
         "dunst recommends this event",
         "25. September 2004",
-        "Puta klonenerne Stripling, Jensia Rullemarie & Søde Car O'lina."
+        "Puta klonenerne Stripling, Jensia Rullemarie & Søde CAR O'lina."
       ],
       "gallery": []
     },
@@ -5413,7 +5413,7 @@ window.DUNST_RECOMMENDS = {
       "main_lines": [
         "dunst recommends this event",
         "25. September 2004",
-        "den lille Puta klon Søde Car O'lina med sin mor Puta klon Tennis Sladderblad."
+        "den lille Puta klon Søde CAR O'lina med sin mor Puta klon Tennis Sladderblad."
       ],
       "gallery": []
     },
@@ -5422,7 +5422,7 @@ window.DUNST_RECOMMENDS = {
       "main_lines": [
         "dunst recommends this event",
         "25. September 2004",
-        "Puta klonenerne Søde Car O'lina & Tony Blairs Wife. Tissemanden hænger ud."
+        "Puta klonenerne Søde CAR O'lina & Tony Blairs Wife. Tissemanden hænger ud."
       ],
       "gallery": []
     },
@@ -5593,7 +5593,7 @@ window.DUNST_RECOMMENDS = {
       "main_lines": [
         "dunst recommends this event",
         "25. September 2004",
-        "Ramona Macho & Puta klonen Søde Car O'lina."
+        "Ramona Macho & Puta klonen Søde CAR O'lina."
       ],
       "gallery": []
     },
@@ -5719,7 +5719,7 @@ window.DUNST_RECOMMENDS = {
           "detail_lines": [
             "dunst recommends this event",
             "8 Oktober 2004",
-            "Søde CAR-O'line, Johnny Warehouse & Dennis Agerblad."
+            "Søde CAR O'lina, Johnny Warehouse & Dennis Agerblad."
           ]
         }
       ]
@@ -5747,7 +5747,7 @@ window.DUNST_RECOMMENDS = {
       "main_lines": [
         "dunst recommends this event",
         "8 Oktober 2004",
-        "Søde CAR-O'line, Johnny Warehouse & Dennis Agerblad."
+        "Søde CAR O'lina, Johnny Warehouse & Dennis Agerblad."
       ],
       "gallery": []
     },
@@ -5828,7 +5828,7 @@ window.DUNST_RECOMMENDS = {
       "main_lines": [
         "dunst recommends this event",
         "23. Oktober 2004",
-        "Søde Car O'lina."
+        "Søde CAR O'lina."
       ],
       "gallery": []
     },
@@ -5837,7 +5837,7 @@ window.DUNST_RECOMMENDS = {
       "main_lines": [
         "dunst recommends this event",
         "23. Oktober 2004",
-        "Søde Car O'lina."
+        "Søde CAR O'lina."
       ],
       "gallery": []
     },
@@ -5855,7 +5855,7 @@ window.DUNST_RECOMMENDS = {
       "main_lines": [
         "dunst recommends this event",
         "23. Oktober 2004",
-        "Søde Car O'lina."
+        "Søde CAR O'lina."
       ],
       "gallery": []
     },
@@ -5894,7 +5894,7 @@ window.DUNST_RECOMMENDS = {
           "detail_lines": [
             "dunst recommends this event",
             "23. Oktober 2004",
-            "Søde Car O'lina."
+            "Søde CAR O'lina."
           ]
         },
         {
@@ -5904,7 +5904,7 @@ window.DUNST_RECOMMENDS = {
           "detail_lines": [
             "dunst recommends this event",
             "23. Oktober 2004",
-            "Søde Car O'lina."
+            "Søde CAR O'lina."
           ]
         },
         {

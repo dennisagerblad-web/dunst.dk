@@ -68,11 +68,11 @@ function menuLabel(label) {
     .replace(/^\p{L}/u, (letter) => letter.toLocaleUpperCase("da"));
 }
 
-function menuAnchor(item, className, activePath = currentArchivePath) {
+function menuAnchor(item, className, activePath = currentArchivePath, preserveLabel = false) {
   const anchor = document.createElement("a");
   anchor.className = className;
   anchor.href = menuDestination(item.url);
-  anchor.textContent = item.preserveLabel ? item.label : menuLabel(item.label);
+  anchor.textContent = preserveLabel ? item.label : menuLabel(item.label);
   if (item.color) anchor.style.color = item.color;
   if (item.newsletter) anchor.classList.add("newsletter-link");
   const currentMainPage = location.pathname.replace("-billeder.html", ".html");
@@ -203,9 +203,10 @@ for (const [index, section] of orderedMenu.entries()) {
     let hasCurrentPage = sectionLink.getAttribute("aria-current") === "page";
     const firstNewsletter = section.newsletter && hasCurrentPage && section.children.find((item) => item.url);
     const activeChildPath = firstNewsletter ? new URL(firstNewsletter.url).pathname : currentArchivePath;
+    const performerSection = new URL(section.url).pathname === performanceHomePath;
     for (const child of section.children) {
       if (child.url) {
-        const link = menuAnchor(child, "menu-child", activeChildPath);
+        const link = menuAnchor(child, "menu-child", activeChildPath, performerSection);
         if (link.getAttribute("aria-current") === "page") hasCurrentPage = true;
         inner.append(link);
       } else {

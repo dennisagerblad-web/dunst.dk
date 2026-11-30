@@ -45,7 +45,7 @@ const hrFruCandidates = [
   ["schinchis_kaghen", "Skinkis Kaghen", "CRW_0471.jpg"],
   ["sammy-jo", "SammyJo", "CRW_0495.jpg"],
   ["cunta_kinte", "Marilyn 'not' Monroe", "CRW_0516.jpg"],
-  ["car-olina", "Søde Car O'lina", "CRW_0532.jpg"],
+  ["car-olina", "Søde CAR O'lina", "CRW_0532.jpg"],
   ["guxi", "Guxina Blasfemica", "CRW_0541.jpg"],
 ];
 function hrFruLineupRoute() {
@@ -522,7 +522,7 @@ function upgradeFrontImages() {
     const full = window.DUNST_FRONT_IMAGES?.[original];
     if (full) image.src = full;
     if (full?.endsWith("/06_05_05_lars_von_trier/images/IMG_1157.jpg")) {
-      image.alt = "Lars von Trier og Søde Car O’lina til 50-års fødselsdagen";
+      image.alt = "Lars von Trier og Søde CAR O'lina til 50-års fødselsdagen";
     }
     if (categoryFront !== "performers-front") {
       image.removeAttribute("width");
@@ -2641,7 +2641,7 @@ function showAddedPerformerProfile() {
     grid.append(performerEventCard({
       imagePath: "/dunst/01_performere/guests/zanne/zanne_arty_farty_01.jpg",
       width: 359, height: 500,
-      alt: "Zanne ved sin performance med Liebling Siebling til Arty Farty i 2003",
+      alt: "Zanne Bizze ved sin performance med Liebling Siebling til Arty Farty i 2003",
       eventPath: "/dunst/cafe/2003/arty_farty/index.html",
       eventName: "Arty Farty",
       category: "",
@@ -3790,7 +3790,7 @@ async function showMain() {
         ["Ramona Macho", "https://www.instagram.com/ramona_macho/"],
         ["Rosa Lux", "https://www.instagram.com/rosaluxmusic/"],
         ["Stimulundia", "https://www.instagram.com/stimulundia68/"],
-        ["Søde Car O'lina", "https://www.instagram.com/hunter.desportes/"],
+        ["Søde CAR O'lina", "https://www.instagram.com/hunter.desportes/"],
         ["Tina Trasch", "https://www.instagram.com/vav_lifestyle/"],
         ["Udart", "https://www.instagram.com/_udart_/"],
       ];
