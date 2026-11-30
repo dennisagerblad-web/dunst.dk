@@ -651,6 +651,18 @@ details[open] > summary::after { transform: rotate(180deg); }
 .recommends-archive .page a * { color: #ff6600 !important; }
 .press-article-page.archive-detail .archive-content > table.press-article-table { width: min(100%, var(--press-article-width, 800px)) !important; }
 .press-article-page .archive-content > table.press-article-table { background: #fff; }
+.archive-content table.citadel-opening { width: min(100%, 425px) !important; table-layout: fixed; }
+.citadel-intro-column { width: 36%; }
+.citadel-headline {
+  margin: 0;
+  padding: 8px 0;
+  font-family: Geneva, Arial, Helvetica, sans-serif;
+  font-size: clamp(11px, 3.7vw, 19px);
+  line-height: 1.25;
+  text-align: center;
+  white-space: nowrap;
+}
+.citadel-intro { margin: 0; padding: clamp(8px, 2.5vw, 12px); }
 .alexis-press-article.archive-detail .archive-content > table.ramme { width: min(100%, 450px) !important; }
 .hr-fru-panbladet-page.archive-detail .archive-content > table.ramme { width: min(100%, 600px) !important; }
 .performer-profile-content { width: 100%; }
