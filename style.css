@@ -1289,7 +1289,7 @@ body.calendar-archive::before {
   display: flex;
   align-items: center;
   overflow: hidden;
-  color: #666;
+  color: #e8e8e8;
   pointer-events: none;
   white-space: pre;
 }

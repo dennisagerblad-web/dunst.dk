@@ -133,7 +133,7 @@
     "Djuna Barnes": ["Maria Gerhardt", "Maria Gerhard"],
     "DJ Ipek": ["Ipek"],
     "Grr-it": ["Gritt", "Grrr-it", "Gritt Uldahl", "Gritt Uldall-Jessen", "Gritt Uldal-Jessen"],
-    "Hairwerk": ["Hairværk", "Tommy Holbech"],
+    "Hairwerk": ["Hairværk", "Tammy Holestream", "Tammy Wholestream", "Tommy Holbech"],
     "Johnny Warehouse": ["Warehouse", "Johnny Warehous"],
     "Knud Vesterskov": ["Vesterskov"],
     "Lene Leth Lebbe": ["Leth Lebbe", "Lebbe"],
@@ -154,6 +154,13 @@
   };
   const searchedPeople = new Set([...personNames].filter((name) =>
     matchesName(name) || (personAliases[name] || []).some(matchesName)).map(normalize));
+  const searchesHairwerk = searchedPeople.has("hairwerk");
+  const photoNames = searchesHairwerk ? ["Hairwerk", ...personAliases.Hairwerk].map(normalize) : [phrase];
+  const matchesPhotoCaption = (caption) => {
+    if (!searchesHairwerk) return matches(caption);
+    const words = ` ${normalize(caption)} `;
+    return photoNames.some((name) => words.includes(` ${name} `));
+  };
 
   const eventsByFolder = new Map();
   for (const page of pages.values()) {
@@ -232,24 +239,25 @@
 
   function findPhotos(photoData, captionData) {
     const bestPhotos = new Map();
-    const addPhoto = ({event, image, caption, tags = []}, priority) => {
+    const addPhoto = ({event, image, caption, eventTitle, tags = []}, priority) => {
       const source = pages.get(event);
       if (!source || isArticle(source.path) || !/^\/(?:dunst|assets)\/.*\.(?:jpe?g|png|gif|webp)$/i.test(image) || !caption) return;
       if (/(?:^|[/_-])(?:flyer|logo|plakat|poster|grafik|video)/i.test(image)) return;
       if (bodyParts.length) {
         if (!bodyParts.every((part) => tags.some((tag) => normalize(tag) === part)) ||
             !matches([caption, source.title, ...tags].join(" "))) return;
-      } else if (!matches(caption)) {
+      } else if (!matchesPhotoCaption(caption)) {
         return;
       }
       const normalizedCaption = normalize(caption);
-      const score = priority + (normalizedCaption === phrase ? 6 : normalizedCaption.startsWith(`${phrase} `) ? 3 : 0);
+      const score = priority + (photoNames.includes(normalizedCaption) ? 6 :
+        photoNames.some((name) => normalizedCaption.startsWith(`${name} `)) ? 3 : 0);
       const page = eventForPath(source.path) || source;
       const key = resultKey(page);
       if (bestPhotos.get(key)?.score >= score) return;
       const target = new URL(route(source.path), location.href);
       if (target.pathname.endsWith("/archive.html")) target.searchParams.set("photo", imagePath(image));
-      bestPhotos.set(key, {key, score, caption, image, date: page.date, eventTitle: page.title, eventHref: target.href});
+      bestPhotos.set(key, {key, score, caption, image, date: page.date, eventTitle: eventTitle || page.title, eventHref: target.href});
     };
     for (const item of photoData) addPhoto(item, 30);
     for (const file of captionData) {
@@ -259,6 +267,16 @@
       }
     }
     if (!bodyParts.length) {
+      if (searchesHairwerk) {
+        // The profile identifies confirmed event photos even on pages with generic captions.
+        for (const {url, label, images, image_alts: alts, alt} of window.DUNST_PREVIEW_DATA.hairwerk) {
+          const event = publicPath(url);
+          for (const [index, image] of images.entries()) {
+            if (!pageHasGalleryImage(pages.get(event), image)) continue;
+            addPhoto({event, image, eventTitle: label, caption: alts?.[index] || alt || `Hairwerk til ${label}`}, 17);
+          }
+        }
+      }
       for (const photos of Object.values(dunstReviewedProfilePhotos)) {
         for (const {event, image, alt} of photos) addPhoto({event, image, caption: alt}, 24);
       }
@@ -271,7 +289,7 @@
             .find((owner) => pageHasGalleryImage(owner, image))?.path || page.path;
           const caption = [alt, ...lines.filter((line) => !pageCopy.has(normalize(line)))].filter(Boolean)
             .map((line) => line.split(/\b(?:photo|foto)(?:\s+by)?\s*:/i, 1)[0].trim())
-            .find((line) => line && line.length <= 160 && !/\b(?:program|lineup|performances?)\s*:/i.test(line) && matches(line));
+            .find((line) => line && line.length <= 160 && !/\b(?:program|lineup|performances?)\s*:/i.test(line) && matchesPhotoCaption(line));
           if (caption) addPhoto({event, image, caption}, 10);
         }
       }
