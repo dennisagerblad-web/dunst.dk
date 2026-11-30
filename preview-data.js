@@ -613,7 +613,8 @@ window.DUNST_PREVIEW_DATA = {
           "color": null
         },
         {
-          "label": "Delores Düshess",
+          "label": "Delores Düshess LaCour",
+          "preserveLabel": true,
           "url": "https://dunst.dk/dunst/01_performere/24_delores/index.html",
           "color": null
         },

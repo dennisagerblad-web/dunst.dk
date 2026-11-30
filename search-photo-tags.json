@@ -10,5 +10,19 @@
     "image": "/dunst/02_parties/fest_06_lefreak/the_singing_assholes_01.jpg",
     "caption": "De Syngende Røvhuller",
     "tags": ["røv"]
+  },
+  {
+    "event": "/dunst/musik/05_03_01_odeur/release_party_19.html",
+    "eventTitle": "Releasefest for odéur",
+    "date": "2005-03-17",
+    "image": "/dunst/musik/05_03_01_odeur/delores.jpg",
+    "caption": "Delores Düshess LaCour."
+  },
+  {
+    "event": "/dunst/musik/05_03_01_odeur/release_party_06.html",
+    "eventTitle": "Releasefest for odéur",
+    "date": "2005-03-17",
+    "image": "/dunst/musik/05_03_01_odeur/CIMG0051.jpg",
+    "caption": "Tina Trash."
   }
 ]

@@ -72,7 +72,7 @@ function menuAnchor(item, className, activePath = currentArchivePath) {
   const anchor = document.createElement("a");
   anchor.className = className;
   anchor.href = menuDestination(item.url);
-  anchor.textContent = menuLabel(item.label);
+  anchor.textContent = item.preserveLabel ? item.label : menuLabel(item.label);
   if (item.color) anchor.style.color = item.color;
   if (item.newsletter) anchor.classList.add("newsletter-link");
   const currentMainPage = location.pathname.replace("-billeder.html", ".html");

@@ -36,7 +36,7 @@
   const isArticle = (path) => path === ramonaFilmPath ||
     /^\/dunst\/press\/\d{4}\/.+/.test(path) && !/^\/dunst\/press\/\d{4}\/index\.html$/.test(path) ||
     path.startsWith("/nyhedsbrev/gamle_nyheder/");
-  const eventPath = /^\/dunst\/(02_parties|03_events|abroad|cafe|recommends|film|press)\/.+\//;
+  const eventPath = /^\/dunst\/(02_parties|03_events|abroad|cafe|recommends|film|press|kunst|musik)\/.+\//;
   const monthNames = ["januar", "februar", "marts", "april", "maj", "juni", "juli", "august", "september", "oktober", "november", "december"];
   const months = new Map(monthNames.map((name, index) => [name, index + 1]));
   for (const [name, month] of [["january", 1], ["february", 2], ["march", 3], ["may", 5], ["june", 6], ["july", 7], ["october", 10], ["augst", 8]]) {
@@ -62,15 +62,16 @@
     return dateKey(year < 100 ? year + 2000 : year, Number(datedPath[2]), Number(datedPath[3]));
   }
 
-  function addPage(path, title) {
+  function addPage(path, title, date) {
     if (!path || path.startsWith("/dunst/calendar/") || !title || pages.has(path)) return;
     const record = archive[path] || recommends.routes[path];
     const lines = (record?.main_lines || []).filter((line) => typeof line === "string" && line.trim());
     const datedPage = eventPath.test(path) || path.startsWith("/nyhedsbrev/");
-    pages.set(path, {path, title, lines, gallery: record?.gallery || [], date: datedPage ? archiveDate(path, lines) : ""});
+    pages.set(path, {path, title, lines, gallery: record?.gallery || [], date: date || (datedPage ? archiveDate(path, lines) : "")});
   }
 
   const performerNames = [];
+  const performerProfiles = new Map();
   for (const section of orderedMenu) {
     const category = menuLabel(section.label);
     const sectionPath = publicPath(section.url);
@@ -82,6 +83,7 @@
       addPage(path, title);
       if (sectionPath === performanceHomePath && /^\/dunst\/01_performere\/\d+_/.test(path)) {
         performerNames.push(title);
+        performerProfiles.set(path, title);
       }
     }
   }
@@ -99,7 +101,9 @@
     const name = guest.detail_lines?.[0];
     if (!name) continue;
     performerNames.push(name);
-    addPage(publicPath(guest.url), name === "Trine Syberg" ? "ZenRapKat" : name);
+    const path = publicPath(guest.url);
+    performerProfiles.set(path, name);
+    addPage(path, name === "Trine Syberg" ? "ZenRapKat" : name);
   }
 
   // These pieces were checked against the archive. The artist is a subject of the
@@ -127,7 +131,7 @@
   ];
   const personAliases = {
     "Alexis": ["Alexis Dragby"],
-    "Delores Düshess": ["Delores Lakua Düshess", "Delores Düchess Lacour", "Delores Düshess Lacour"],
+    "Delores Düshess LaCour": ["Delores Lakua Düshess", "Delores Düchess Lacour", "Delores Düchess La Cour", "Delores Düchess Lakoua", "Delores Duchess Lakua", "Delores LaCur", "Delores Düshess La Cour"],
     "Dennis Agerblad": ["Agerblad"],
     "Di-Laila": ["Dilaila", "Di-Laila Delish"],
     "Djuna Barnes": ["Maria Gerhardt", "Maria Gerhard"],
@@ -152,15 +156,34 @@
     return name === phrase ||
       (!commonNamePrefixes.has(phrase) && name.startsWith(`${phrase} `));
   };
-  const searchedPeople = new Set([...personNames].filter((name) =>
-    matchesName(name) || (personAliases[name] || []).some(matchesName)).map(normalize));
+  const matchedPeople = [...personNames].filter((name) =>
+    matchesName(name) || (personAliases[name] || []).some(matchesName));
+  const searchedPeople = new Set(matchedPeople.map(normalize));
   const searchesHairwerk = searchedPeople.has("hairwerk");
-  const photoNames = searchesHairwerk ? ["Hairwerk", ...personAliases.Hairwerk].map(normalize) : [phrase];
-  const matchesPhotoCaption = (caption) => {
-    if (!searchesHairwerk) return matches(caption);
+  const photoNames = [...new Set(matchedPeople.flatMap((name) => {
+    const first = normalize(name).split(" ")[0];
+    const uniqueFirst = !commonNamePrefixes.has(first) &&
+      ![...personNames].some((other) => other !== name && normalize(other).split(" ")[0] === first);
+    return [name, ...(personAliases[name] || []), ...(uniqueFirst ? [first] : [])].map(normalize);
+  }))];
+  const captionHasName = (caption) => {
+    if (!searchedPeople.size) return matches(caption);
     const words = ` ${normalize(caption)} `;
     return photoNames.some((name) => words.includes(` ${name} `));
   };
+
+  // Legacy gallery descriptions can be shared event copy. Only a list of named
+  // subjects (or an explicit "på billedet" credit) identifies people in the photo.
+  const exactPhotoSubjects = new Set(photoNames);
+  function captionIdentifiesPeople(caption) {
+    if (!searchedPeople.size) return matches(caption);
+    if (/^(?:på billedet (?:ses|ser man)|(?:in the (?:photo|picture)|pictured)\s*:?)/i.test(caption)) return captionHasName(caption);
+    const subjects = caption.split(/\s*(?:[,;&+()]|\b(?:og|and|with|samt)\b)\s*/i)
+      .map((name) => name.trim()).filter(Boolean);
+    return subjects.some((name) => exactPhotoSubjects.has(normalize(name.replace(/^(?:frøken|garderobe\s*pigen)\s+/i, "")))) &&
+      subjects.every((name) => /^[\p{Lu}\d][\p{L}\p{N}.'’-]*(?:\s+(?:[\p{Lu}\d][\p{L}\p{N}.'’-]*|(?:La|la|de|von|van|not|pigen))){0,4}$/u.test(name) ||
+        exactPhotoSubjects.has(normalize(name)));
+  }
 
   const eventsByFolder = new Map();
   for (const page of pages.values()) {
@@ -187,8 +210,21 @@
 
   const textResultKey = (page) => isArticle(page.path) ? page.path : resultKey(page);
   const imagePath = (value) => new URL(value, location.href).pathname;
-  const pageHasGalleryImage = (page, image) =>
-    page?.gallery.some((item) => imagePath(item.image) === imagePath(image));
+  const imageOwners = new Map();
+  const imagesByLegacyPage = new Map();
+  for (const page of pages.values()) {
+    for (const item of page.gallery) {
+      const image = imagePath(item.image);
+      const legacyPage = publicPath(item.url);
+      if (legacyPage) {
+        if (!imagesByLegacyPage.has(legacyPage)) imagesByLegacyPage.set(legacyPage, new Set());
+        imagesByLegacyPage.get(legacyPage).add(image);
+      }
+      if (eventForPath(page.path) !== page || isArticle(page.path)) continue;
+      if (!imageOwners.has(image)) imageOwners.set(image, []);
+      imageOwners.get(image).push(page);
+    }
+  }
 
   const segmenter = new Intl.Segmenter("da", {granularity: "sentence"});
 
@@ -232,34 +268,44 @@
   }
 
   async function loadJSON(file) {
-    const response = await fetch(file);
+    const response = await fetch(file, {cache: "no-cache"});
     if (!response.ok) throw new Error(`Kunne ikke hente ${file}`);
     return response.json();
   }
 
   function findPhotos(photoData, captionData) {
-    const bestPhotos = new Map();
-    const addPhoto = ({event, image, caption, eventTitle, tags = []}, priority) => {
-      const source = pages.get(event);
-      if (!source || isArticle(source.path) || !/^\/(?:dunst|assets)\/.*\.(?:jpe?g|png|gif|webp)$/i.test(image) || !caption) return;
+    const candidates = [];
+    const addPhoto = ({event, image, caption, eventTitle, legacyPage = "", tags = []}, priority) => {
+      if (!/^\/(?:dunst|assets)\/.*\.(?:jpe?g|png|gif|webp)$/i.test(image) || !caption) return;
+      const assetPath = imagePath(image);
+      const owners = imageOwners.get(assetPath) || [];
+      const relatedEvent = eventForPath(legacyPage) || eventForPath(assetPath);
+      const original = owners.find((page) => page === relatedEvent) || owners.find((page) => page.path === event) || owners[0];
+      const source = original || pages.get(event);
+      if (!source || isArticle(source.path)) return;
+      const profile = performerProfiles.get(source.path);
+      if (profile && searchedPeople.size && !searchedPeople.has(normalize(profile))) return;
       if (/(?:^|[/_-])(?:flyer|logo|plakat|poster|grafik|video)/i.test(image)) return;
       if (bodyParts.length) {
         if (!bodyParts.every((part) => tags.some((tag) => normalize(tag) === part)) ||
             !matches([caption, source.title, ...tags].join(" "))) return;
-      } else if (!matchesPhotoCaption(caption)) {
+      } else if (!captionHasName(caption)) {
         return;
       }
       const normalizedCaption = normalize(caption);
-      const score = priority + (photoNames.includes(normalizedCaption) ? 6 :
-        photoNames.some((name) => normalizedCaption.startsWith(`${name} `)) ? 3 : 0);
-      const page = eventForPath(source.path) || source;
+      const names = photoNames.length ? photoNames : [phrase];
+      const score = priority + (names.includes(normalizedCaption) ? 6 :
+        names.some((name) => normalizedCaption.startsWith(`${name} `)) ? 3 : 0);
+      const page = original || relatedEvent || eventForPath(source.path) || source;
       const key = resultKey(page);
-      if (bestPhotos.get(key)?.score >= score) return;
       const target = new URL(route(source.path), location.href);
-      if (target.pathname.endsWith("/archive.html")) target.searchParams.set("photo", imagePath(image));
-      bestPhotos.set(key, {key, score, caption, image, date: page.date, eventTitle: eventTitle || page.title, eventHref: target.href});
+      if (target.pathname.endsWith("/archive.html")) target.searchParams.set("photo", assetPath);
+      candidates.push({key, assetPath, score, caption, image, date: page.date, eventTitle: eventTitle || page.title, eventHref: target.href});
     };
-    for (const item of photoData) addPhoto(item, 30);
+    for (const item of photoData) {
+      if (item.eventTitle) addPage(item.event, item.eventTitle, item.date);
+      addPhoto(item, 30);
+    }
     for (const file of captionData) {
       for (const [key, caption] of Object.entries(file.captions || {})) {
         const [event, image] = key.split("|");
@@ -272,7 +318,7 @@
         for (const {url, label, images, image_alts: alts, alt} of window.DUNST_PREVIEW_DATA.hairwerk) {
           const event = publicPath(url);
           for (const [index, image] of images.entries()) {
-            if (!pageHasGalleryImage(pages.get(event), image)) continue;
+            if (!imageOwners.get(imagePath(image))?.some((page) => page.path === event)) continue;
             addPhoto({event, image, eventTitle: label, caption: alts?.[index] || alt || `Hairwerk til ${label}`}, 17);
           }
         }
@@ -285,16 +331,23 @@
         for (const {image, url, alt, detail_lines: lines = []} of page.gallery) {
           const destination = publicPath(url);
           if (isArticle(page.path) || isArticle(destination)) continue;
-          const event = [eventForPath(destination), eventForPath(image)]
-            .find((owner) => pageHasGalleryImage(owner, image))?.path || page.path;
-          const caption = [alt, ...lines.filter((line) => !pageCopy.has(normalize(line)))].filter(Boolean)
+          const photoLines = searchedPeople.size && imagesByLegacyPage.get(destination)?.size > 1
+            ? [] : lines.filter((line) => !pageCopy.has(normalize(line)));
+          const caption = alt && captionIdentifiesPeople(alt) ? alt : photoLines
             .map((line) => line.split(/\b(?:photo|foto)(?:\s+by)?\s*:/i, 1)[0].trim())
-            .find((line) => line && line.length <= 160 && !/\b(?:program|lineup|performances?)\s*:/i.test(line) && matchesPhotoCaption(line));
-          if (caption) addPhoto({event, image, caption}, 10);
+            .find((line) => line && line.length <= 160 && !/\b(?:program|lineup|performances?)\s*:/i.test(line) && captionIdentifiesPeople(line));
+          if (caption) addPhoto({event: page.path, image, caption, legacyPage: destination}, 10);
         }
       }
     }
-    return [...bestPhotos.values()].sort((a, b) => b.score - a.score || b.date.localeCompare(a.date));
+    const events = new Set();
+    const images = new Set();
+    return candidates.sort((a, b) => b.score - a.score || b.date.localeCompare(a.date)).filter(({key, assetPath}) => {
+      if (events.has(key) || images.has(assetPath)) return false;
+      events.add(key);
+      images.add(assetPath);
+      return true;
+    });
   }
 
   function renderGroup(title, hits, {photos = false} = {}) {

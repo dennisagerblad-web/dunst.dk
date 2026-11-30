@@ -1336,7 +1336,7 @@ window.DUNST_RECOMMENDS = {
         {
           "image": "/dunst/recommends/2001/01_12_05_rocky_horror/tommy05.jpg",
           "url": "https://dunst.dk/dunst/recommends/2001/01_12_05_rocky_horror/rocky_horror_09.html",
-          "alt": "",
+          "alt": "Tammy Wholestream (Hairwerk)",
           "detail_lines": [
             "dunst recommends - Rocky Horror Mutant Show",
             "5. December - 2001",
@@ -6709,7 +6709,7 @@ window.DUNST_RECOMMENDS = {
         {
           "image": "/dunst/recommends/2005/05_03_10_chantal_shame/fish_mm_luis_hw.jpg",
           "url": "https://dunst.dk/dunst/recommends/2005/05_03_10_chantal_shame/house_of_shame_05.html",
-          "alt": "",
+          "alt": "Minimal Martin, Hairwerk, Miss Fish & Louis",
           "detail_lines": [
             "dunst recommends this event",
             "10. Marts 2005",
@@ -7389,7 +7389,7 @@ window.DUNST_RECOMMENDS = {
         {
           "image": "/dunst/recommends/2005/05_06_16_bryllup/DSCN8606.jpg",
           "url": "https://dunst.dk/dunst/recommends/2005/05_06_16_bryllup/bryllups_08.html",
-          "alt": "",
+          "alt": "Hairwerk, Miss Fish, Peter, Daniel & Matilde",
           "detail_lines": [
             "dunst recommends this event:",
             "16. Juni 2005",
@@ -7976,7 +7976,7 @@ window.DUNST_RECOMMENDS = {
           "detail_lines": [
             "dunst recommends",
             "6. Oktober 2005",
-            "Delores Düshess, Chrisian, Petruska og Minimal Martin. Photo: Miss Fish."
+            "Delores Düshess LaCour, Chrisian, Petruska og Minimal Martin. Photo: Miss Fish."
           ]
         },
         {
@@ -8228,7 +8228,7 @@ window.DUNST_RECOMMENDS = {
       "main_lines": [
         "dunst recommends",
         "6. Oktober 2005",
-        "Delores Düshess, Chrisian, Petruska og Minimal Martin. Photo: Miss Fish."
+        "Delores Düshess LaCour, Chrisian, Petruska og Minimal Martin. Photo: Miss Fish."
       ],
       "gallery": []
     },
@@ -10866,7 +10866,7 @@ window.DUNST_RECOMMENDS = {
     "/dunst/recommends/2008/08_04_04_camp_x/index.html": {
       "main": "/dunst/recommends/2008/08_04_04_camp_x/index.html",
       "main_lines": [
-        "dunst Recommends: 4. April - 2008 Dennis Agerblad Band er hovedsagligt Dennis Agerblad som får hjælp af veninderne Tove Hansen, Delores Düschess La Cour & Gina Jet med et blidt transe-kor til de frække sange fra det virkelige liv. Der bydes blandt andet på den stille klassisk lydende pædofil sang \"Knud Fest og Sjov\" og i den mere dansable genre er der den festlige: \"bol mig i mit numsehul\" Denne aften går vi total ”Camp” på Camp 22.30, når vi holder Gay M/K night. Det bliver homoer på scenen, bag DJ pulten, på dansegulvet, og hvis I heteroer ”faker den” i døren, kan det være I også får lov at slippe ind. Det bliver mere Queer end queer. Der er Queer-performance af Dennis Agerblad, som er en af hovedkræfterne i performance-gruppen DUNST . Typisk lesbisk laver shop og event mens aftenen også byder på en særlig Camp Surprise Event. Sandra Day signerer sin bog \"Fra bondeknøs til piskedronning\". DJ s: Rosa Lux og Minimal Martin Byens sejeste HOMO DJ par, har rykket samtlige homo dansegulve i byen fra de tidlige Dunst fester i Ungdomshuset, forbi Dunkel, Vega, Tease, Wonk, diverse Modeshows til undergrunds klubber i Berlin og New York. Rosa Lux i den festlige elektro, house og tech stil, Minimal Martin som navnet siger i mere minimalistisk stil, han har i øvrigt også stået bag en del tracks på de to Dunst udgivelser. s Tilbage"
+        "dunst Recommends: 4. April - 2008 Dennis Agerblad Band er hovedsagligt Dennis Agerblad som får hjælp af veninderne Tove Hansen, Delores Düshess LaCour & Gina Jet med et blidt transe-kor til de frække sange fra det virkelige liv. Der bydes blandt andet på den stille klassisk lydende pædofil sang \"Knud Fest og Sjov\" og i den mere dansable genre er der den festlige: \"bol mig i mit numsehul\" Denne aften går vi total ”Camp” på Camp 22.30, når vi holder Gay M/K night. Det bliver homoer på scenen, bag DJ pulten, på dansegulvet, og hvis I heteroer ”faker den” i døren, kan det være I også får lov at slippe ind. Det bliver mere Queer end queer. Der er Queer-performance af Dennis Agerblad, som er en af hovedkræfterne i performance-gruppen DUNST . Typisk lesbisk laver shop og event mens aftenen også byder på en særlig Camp Surprise Event. Sandra Day signerer sin bog \"Fra bondeknøs til piskedronning\". DJ s: Rosa Lux og Minimal Martin Byens sejeste HOMO DJ par, har rykket samtlige homo dansegulve i byen fra de tidlige Dunst fester i Ungdomshuset, forbi Dunkel, Vega, Tease, Wonk, diverse Modeshows til undergrunds klubber i Berlin og New York. Rosa Lux i den festlige elektro, house og tech stil, Minimal Martin som navnet siger i mere minimalistisk stil, han har i øvrigt også stået bag en del tracks på de to Dunst udgivelser. s Tilbage"
       ],
       "gallery": []
     },
