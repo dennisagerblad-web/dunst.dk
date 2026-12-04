@@ -5,6 +5,17 @@ const menuPreviewRoutes = new Map([
 const previewBuild = "20261120-dunst-launch";
 const mobileMenuQuery = matchMedia("(max-width: 720px), (max-width: 1024px) and (max-height: 500px)");
 const performanceHomePath = "/dunst/01_performere/200_billeder_help.html";
+const djFrontPath = "/dunst/dj/dj_ny.html";
+const djProfiles = new Map([
+  ["Djuna Barnes", "djuna_barnes"], ["Rosa Lux", "rosa_lux"], ["Minimal Martin", "minimal_martin"],
+  ["Stimulundia", "stimulundia"], ["Alexis", "alexis"], ["Carsten Sparwath", "carsten"],
+  ["Hairwerk", "hairwerk"], ["Miss Fish", "miss_fish"], ["Nikolaj Tange Lange", "nikolaj"],
+  ["Udart", "vibeke"], ["Oli Viagra", "oli_viagra"],
+]);
+
+function djProfileId(path) {
+  return `dj-${path.split("/").at(-1).replace(/\.html$/, "").replaceAll("_", "-")}`;
+}
 const menuOrder = [
   "PERFORMANCE GROUP", "dunst DJ's", "dunst MUSIC", "dunst RADIO", "dunst PARTIES", "dunst EVENTS",
   "dunst ABROAD", "dunst CAFÉ", "dunst FILMS", "dunst RECOMENDS", "dunst CALENDAR",

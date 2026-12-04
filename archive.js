@@ -142,7 +142,7 @@ if (archivePath === "/dunst/02_parties/fest_19_habibis_exil/index.html") documen
 if (archivePath === "/dunst/02_parties/fest_18_hr_fru/index.html") document.body.classList.add("hr-fru-party-page");
 if (archivePath === "/dunst/press/2005/05_02_01_lene_pan/lene_pan.html") document.body.classList.add("hr-fru-panbladet-page");
 if (archivePath === "/dunst/press/2004/04_09_01_alexis/04_09_01_alexis.html") document.body.classList.add("alexis-press-article");
-if (archivePath === "/dunst/dj/dj_ny.html") document.body.classList.add("dj-front");
+if (archivePath === djFrontPath) document.body.classList.add("dj-front");
 if (archivePath === "/dunst/about_us/index.html") document.body.classList.add("history-page");
 if (archivePath === "/dunst/abroad/2003/03_11_15_shadow_people/index.html") document.body.classList.add("shadow-people-index");
 if (archivePath === "/dunst/02_parties/fest_13_cross_dress/index.html") document.body.classList.add("cross-dress-page");
@@ -213,7 +213,7 @@ function backFallback() {
   if (archivePath?.startsWith(hrFruRoot + "kandidater/") || archivePath?.startsWith(hrFruRoot + "kattegorier/")) {
     return archiveRoute(null, hrFruRoot + "index.html");
   }
-  if (archivePath === "/mobil/help.html") return archiveRoute(null, "/dunst/dj/dj_ny.html");
+  if (archivePath === "/mobil/help.html") return archiveRoute(null, djFrontPath);
   if (archivePath === "/dunst/recommends/index.html") return new URL("index.html", location.href).href;
   if (skiDay) return archiveRoute(null, "/dunst/abroad/2003/ski_ferie/ski_oversigt.html");
   const fronts = [
@@ -782,7 +782,7 @@ function startPerformersScroll() {
 }
 
 async function showDjFront() {
-  if (archivePath !== "/dunst/dj/dj_ny.html") return;
+  if (archivePath !== djFrontPath) return;
   const tables = [...archiveContent.querySelectorAll("table.ramme")];
   if (tables.length < 3) return;
   const intro = document.createElement("div");
@@ -2407,7 +2407,7 @@ async function fetchLegacyPage(url) {
     throw new Error("Siden ligger uden for dunst-arkivet.");
   }
   if (page.pathname === "/dunst/press/2003/03_09_01_citadel/03_09_01_citadel.html") {
-    page.searchParams.set("v", "20261130-citadel");
+    page.search = archiveVersionQuery;
   }
   return fetch(page, {mode: "same-origin"});
 }
@@ -2547,10 +2547,6 @@ function createPerformerMemorial([name, realName, pronoun]) {
   candle.alt = "";
   memorial.append(text, candle);
   return memorial;
-}
-
-function djProfileId(path) {
-  return `dj-${path.split("/").at(-1).replace(/\.html$/, "").replaceAll("_", "-")}`;
 }
 
 function showAddedPerformerProfile() {
@@ -4095,7 +4091,7 @@ async function showMain() {
       }
     }
   }
-  if (location.hash) {
+  if (location.hash && archivePath !== djFrontPath) {
     const name = decodeURIComponent(location.hash.slice(1));
     const anchor = document.getElementById(name) || [...archiveContent.querySelectorAll("[name]")].find((node) => node.getAttribute("name") === name);
     anchor?.scrollIntoView();
@@ -4130,15 +4126,19 @@ async function focusSearchPhoto() {
   image.classList.add("archive-search-photo-target");
   image.tabIndex = -1;
   image.focus({preventScroll: true});
-  const reveal = () => image.scrollIntoView({block: "start", behavior: "instant"});
+  revealArchiveTarget(image);
+}
+
+function revealArchiveTarget(target) {
+  const reveal = () => target.scrollIntoView({block: "start", behavior: "instant"});
   reveal();
 
-  // Lazy photos above the result can move its row after the first scroll.
+  // Images above the destination can shift the page after the first scroll.
   const watch = new ResizeObserver(() => {
-    const {top, bottom} = image.getBoundingClientRect();
+    const {top, bottom} = target.getBoundingClientRect();
     if (top >= window.innerHeight - 100 || bottom <= 100) reveal();
   });
-  watch.observe(image.closest(".page"));
+  watch.observe(target.closest(".page"));
   const interaction = new AbortController();
   const stop = () => {
     watch.disconnect();
@@ -4601,7 +4601,7 @@ const mergedRadioPages = new Set([
   "/dunst/press/2003/03_04_26_p1_/03_04_26_p1.html",
   "/dunst/press/2006/06_02_28_p1_klubvaerelset/06_02_28_p1.html",
 ]);
-const mergedDjPages = new Set(["djuna_barnes", "rosa_lux", "minimal_martin", "stimulundia", "alexis", "carsten", "hairwerk", "miss_fish", "nikolaj", "vibeke", "oli_viagra"]
+const mergedDjPages = new Set([...djProfiles.values()]
   .flatMap((name) => [`/dunst/dj/${name}.html`, `/dunst/dj/${name}_frameset.html`]).concat(["/dunst/dj/index.html", "/dunst/dj/right.html"]));
 
 if (archivePath === "/dunst/01_performere/23_nuclear_family/video_01.html") {
@@ -4616,7 +4616,7 @@ if (archivePath === "/dunst/01_performere/23_nuclear_family/video_01.html") {
   location.replace(archiveRoute(null, "/dunst/radio/index.html"));
 } else if (mergedDjPages.has(archivePath)) {
   const profilePath = archivePath.replace(/_frameset\.html$/, ".html");
-  const target = new URL(archiveRoute(null, "/dunst/dj/dj_ny.html"));
+  const target = new URL(archiveRoute(null, djFrontPath));
   if (memorialProfiles.has(profilePath)) {
     target.hash = djProfileId(profilePath);
   }
@@ -4665,6 +4665,10 @@ if (archivePath === "/dunst/01_performere/23_nuclear_family/video_01.html") {
       const memorial = memorialProfiles.get(archivePath);
       if (memorial) archiveContent.prepend(createPerformerMemorial(memorial));
       compactImageCaptionSpacing(document.querySelector(".page"));
+      if (archivePath === djFrontPath) {
+        const profile = document.getElementById(location.hash.slice(1));
+        if (profile) revealArchiveTarget(profile);
+      }
       return focusSearchPhoto();
     })
     .catch((error) => { archiveContent.textContent = error.message; });

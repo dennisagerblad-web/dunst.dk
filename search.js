@@ -70,7 +70,6 @@
     pages.set(path, {path, title, lines, gallery: record?.gallery || [], date: date || (datedPage ? archiveDate(path, lines) : "")});
   }
 
-  const performerNames = [];
   const performerProfiles = new Map();
   for (const section of orderedMenu) {
     const category = menuLabel(section.label);
@@ -82,7 +81,6 @@
         ? `${category} ${item.label}` : item.label;
       addPage(path, title);
       if (sectionPath === performanceHomePath && /^\/dunst\/01_performere\/\d+_/.test(path)) {
-        performerNames.push(title);
         performerProfiles.set(path, title);
       }
     }
@@ -100,7 +98,6 @@
   for (const guest of archive["/dunst/01_performere/guests/index.html"]?.gallery || []) {
     const name = guest.detail_lines?.[0];
     if (!name) continue;
-    performerNames.push(name);
     const path = publicPath(guest.url);
     performerProfiles.set(path, name);
     addPage(path, name === "Trine Syberg" ? "ZenRapKat" : name);
@@ -137,6 +134,7 @@
     "Djuna Barnes": ["Maria Gerhardt", "Maria Gerhard"],
     "DJ Ipek": ["Ipek"],
     "Grr-it": ["Gritt", "Grrr-it", "Gritt Uldahl", "Gritt Uldall-Jessen", "Gritt Uldal-Jessen"],
+    "Guxina Blasfemica": ["Guxi"],
     "Hairwerk": ["Hairværk", "Tammy Holestream", "Tammy Wholestream", "Tommy Holbech"],
     "Johnny Warehouse": ["Warehouse", "Johnny Warehous"],
     "Knud Vesterskov": ["Vesterskov"],
@@ -148,17 +146,22 @@
     "Tina Trasch": ["Tina Trash"],
     "Trine Syberg": ["ZenRapKat"],
     "Ulle Dulle": ["Ulle Dulle La Pepe"],
+    "Udart": ["Vibeke", "Udart VJ", "VJ Udart"],
   };
-  const djNames = ["Carsten Sparwath", "Minimal Martin", "Nikolaj Tange Lange", "Oli Viagra", "Rosa Lux"];
-  const personNames = new Set([...performerNames, ...djNames, ...personArticles.map(([name]) => name)]);
+  const performerPaths = new Map([...performerProfiles].map(([path, name]) => [name, path]));
+  const personNames = new Set([...performerPaths.keys(), ...djProfiles.keys(), ...personArticles.map(([name]) => name)]);
+  const djQuery = phrase.startsWith("dj ") ? phrase.slice(3) : "";
   const commonNamePrefixes = new Set(["the", "miss", "dj", "sode"]);
-  const matchesName = (value) => {
+  const matchesName = (value, term = phrase) => {
     const name = normalize(value);
-    return name === phrase ||
-      (!commonNamePrefixes.has(phrase) && name.startsWith(`${phrase} `));
+    return name === term ||
+      (!commonNamePrefixes.has(term) && name.startsWith(`${term} `));
   };
-  const matchedPeople = [...personNames].filter((name) =>
-    matchesName(name) || (personAliases[name] || []).some(matchesName));
+  const matchedPeople = [...personNames].filter((name) => {
+    const names = [name, ...(personAliases[name] || [])];
+    return names.some((candidate) => matchesName(candidate)) ||
+      (djQuery && djProfiles.has(name) && names.some((candidate) => matchesName(candidate, djQuery)));
+  });
   const searchedPeople = new Set(matchedPeople.map(normalize));
   const searchesHairwerk = searchedPeople.has("hairwerk");
   const photoNames = [...new Set(matchedPeople.flatMap((name) => {
@@ -255,8 +258,22 @@
       return [{key: ramonaFilmPath, label: menuLabel(ramonaFilm.label), href: menuDestination(ramonaFilm.url)}];
     }
     if (searchedPeople.size) {
-      return personArticles.filter(([name, , path]) => searchedPeople.has(normalize(name)) && isPressArticle(path))
+      const profiles = [];
+      for (const name of matchedPeople) {
+        const performerPath = performerPaths.get(name);
+        const djSlug = djProfiles.get(name);
+        const label = name === "Trine Syberg" ? "ZenRapKat" : name;
+        if (djSlug && (djQuery || !performerPath)) {
+          const href = new URL(route(djFrontPath));
+          href.hash = djProfileId(djSlug);
+          profiles.push({key: href.href, label: `${label} · DJ-profil`, href: href.href});
+        } else if (performerPath) {
+          profiles.push({key: `profile:${performerPath}`, label: `${label} · Profil`, href: route(performerPath)});
+        }
+      }
+      const articles = personArticles.filter(([name, , path]) => searchedPeople.has(normalize(name)) && isPressArticle(path))
         .map(([, label, path]) => ({key: path, label, href: route(path)}));
+      return [...profiles, ...articles];
     }
     return [...pages.values()].filter((page) => isPressArticle(page.path)).flatMap((page) => {
       const title = normalize(page.title);
