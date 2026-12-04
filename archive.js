@@ -167,13 +167,14 @@ if (archivePath?.startsWith("/dunst/calendar/")) document.body.classList.add("ca
 if (archivePath === "/dunst/0/backup_guestbook.html") document.body.classList.add("guestbook-archive");
 if (archivePath === "/dunst/links/links.html") document.body.classList.add("links-archive");
 if (archivePath === "/dunst/press/press_photos/press.html") document.body.classList.add("press-photos-archive");
-if (/^\/dunst\/press\/(?:200[2-7]|2013)\//.test(archivePath || "") &&
-    !/\/index\.html$/.test(archivePath)) document.body.classList.add("press-article-page");
+const isDirectPressArticle = /^\/dunst\/press\/(?:200[2-7]|2013)\/(?!index\.html$)/.test(archivePath || "");
+if (isDirectPressArticle && !archivePath.endsWith("/index.html")) document.body.classList.add("press-article-page");
 if (archivePath?.startsWith("/nyhedsbrev/gamle_nyheder/")) document.body.classList.add("newsletter-archive");
 if (!categoryFront && !document.body.matches(".guestbook-archive,.links-archive,.calendar-archive,.newsletter-archive")) document.body.classList.add("archive-detail");
 const archiveBase = new URL("/", location.href);
 const archiveTitle = document.getElementById("archive-title");
 const archiveContent = document.getElementById("archive-content");
+if (isDirectPressArticle) archiveContent.classList.add("press-article-content");
 const archiveGallery = document.getElementById("archive-gallery");
 const photoToGallery = new Map();
 for (const [parent, record] of Object.entries(window.DUNST_ARCHIVE_DATA)) {
@@ -953,6 +954,7 @@ function pressYearRoute(year, articlePath) {
 }
 
 function fitPressArticle(container, path = archivePath) {
+  container.classList.add("press-article-content");
   const table = container.querySelector(":scope > table");
   if (!table) return;
   table.classList.add("press-article-table");
@@ -1075,6 +1077,8 @@ async function showPressYear(year) {
   if (!selected) throw new Error(`Der er ingen arkiverede presseindslag fra ${year}.`);
   const article = document.createElement("div");
   article.className = "press-year-article";
+  const articleContent = document.createElement("div");
+  article.append(articleContent);
   index.append(summary, links);
   const layout = document.createElement("div");
   layout.className = "press-year-layout";
@@ -1092,11 +1096,11 @@ async function showPressYear(year) {
     const token = ++selectionToken;
     const source = await readLegacyPage(archiveAsset(path));
     if (token !== selectionToken) return;
-    article.replaceChildren(rewriteContent(source.doc.body, source.url));
-    updateRomeoArticle(article, path);
-    markArchiveDates(article);
-    if (path === "/dunst/press/2005/05_05_27_tv2-lorry_brunch/index.html") addTv2BrunchVideo(article);
-    fitPressArticle(article, path);
+    articleContent.replaceChildren(rewriteContent(source.doc.body, source.url));
+    updateRomeoArticle(articleContent, path);
+    markArchiveDates(articleContent);
+    if (path === "/dunst/press/2005/05_05_27_tv2-lorry_brunch/index.html") addTv2BrunchVideo(articleContent);
+    fitPressArticle(articleContent, path);
     for (const link of links.querySelectorAll("a[href]")) {
       if (new URL(link.href, location.href).searchParams.get("article") === path) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
