@@ -537,15 +537,16 @@ details[open] > summary::after { transform: rotate(180deg); }
 .press-year-article { grid-area: article; min-width: 0; }
 .press-year-navigation { grid-area: index; min-width: 0; background: #fff url("/dunst/0/images/fade_right.jpg") repeat-y right top; }
 @media (min-width: 901px) and (min-height: 501px), (min-width: 1025px) {
-  .press-year-page .layout { height: 100dvh; min-height: 0; overflow: hidden; }
-  .press-year-page .sidebar { min-height: 0; overflow-y: auto; }
-  .press-year-page .main-area { height: 100dvh; padding-bottom: 16px; }
-  .press-year-page .page,
-  .press-year-page .archive-shell,
-  .press-year-page .archive-content,
-  .press-year-layout { height: 100%; min-height: 0; }
-  .press-year-article,
-  .press-year-navigation { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+  .press-year-navigation {
+    --press-navigation-top: 112px;
+    position: sticky;
+    top: var(--press-navigation-top);
+    align-self: start;
+    max-height: calc(100dvh - var(--press-navigation-top) - 16px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+  }
   .press-year-index summary { position: sticky; top: 0; z-index: 1; }
 }
 .press-year-index { border: 1px solid var(--purple); border-radius: 12px; }
@@ -659,6 +660,18 @@ details[open] > summary::after { transform: rotate(180deg); }
 .archive-content .zanne-interview :is(table.zanne-credits, .zanne-photo) {
   width: min(100%, 359px) !important;
   margin-inline: auto;
+}
+/* Match the compact credits grid in the original interview. */
+.archive-content .zanne-interview table.zanne-credits { table-layout: fixed; border-spacing: 1px; background: #fff; }
+.archive-content .zanne-interview .zanne-credits td {
+  padding: 2px !important;
+  font-size: 10px !important;
+  line-height: normal;
+}
+.archive-content .zanne-interview .zanne-credits col:first-child { width: 50px; }
+.archive-content .zanne-interview .zanne-credits tr:first-child td {
+  padding-left: 6px !important;
+  font-size: clamp(18px, 6vw, 24px) !important;
 }
 .zanne-interview-title { margin: 0; font-size: 18px; text-align: center; }
 .archive-content .zanne-interview .zanne-photo > img.zanne-portrait { width: 100%; margin: 0; }

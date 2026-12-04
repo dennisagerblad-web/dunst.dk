@@ -1105,12 +1105,14 @@ async function showPressYear(year) {
       if (new URL(link.href, location.href).searchParams.get("article") === path) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
     }
+    const changedArticle = activeArticle !== null && activeArticle !== path;
     activeArticle = path;
-    article.scrollTop = 0;
     if (updateHistory) history.pushState(null, "", pressYearRoute(year, path));
     if (updateHistory && narrow.matches) {
       index.open = false;
       article.scrollIntoView({ block: "start", behavior: "smooth" });
+    } else if (!narrow.matches && changedArticle) {
+      window.scrollTo({ top: 0, behavior: "instant" });
     }
   }
   links.addEventListener("click", (event) => {
@@ -1129,7 +1131,7 @@ async function showPressYear(year) {
     const current = links.querySelector('a[aria-current="page"]');
     if (current) {
       const item = current.closest(".press-year-item") || current;
-      index.scrollTop += item.getBoundingClientRect().top - index.getBoundingClientRect().top - index.clientHeight / 2;
+      navigation.scrollTop += item.getBoundingClientRect().top - navigation.getBoundingClientRect().top - navigation.clientHeight / 2;
     }
   }
 }
