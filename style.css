@@ -652,6 +652,16 @@ details[open] > summary::after { transform: rotate(180deg); }
 .recommends-archive .page :is(a,summary),
 .recommends-archive .page a * { color: #ff6600 !important; }
 .press-article-page .archive-content > table.press-article-table { background: #fff; }
+.archive-content table.zanne-interview.press-article-table { background: transparent; }
+.archive-content .zanne-interview > tbody > tr > td:has(> :is(.zanne-credits, .zanne-photo)) {
+  padding-inline: var(--box-inset) !important;
+}
+.archive-content .zanne-interview :is(table.zanne-credits, .zanne-photo) {
+  width: min(100%, 359px) !important;
+  margin-inline: auto;
+}
+.zanne-interview-title { margin: 0; font-size: 18px; text-align: center; }
+.archive-content .zanne-interview .zanne-photo > img.zanne-portrait { width: 100%; margin: 0; }
 .archive-content table.citadel-opening { width: min(100%, 425px) !important; table-layout: fixed; }
 .citadel-headline {
   margin: 0;

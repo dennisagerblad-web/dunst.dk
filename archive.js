@@ -2410,7 +2410,10 @@ async function fetchLegacyPage(url) {
       !(/^\/(?:dunst|nyhedsbrev)\//.test(page.pathname) || page.pathname === "/mobil/help.html")) {
     throw new Error("Siden ligger uden for dunst-arkivet.");
   }
-  if (page.pathname === "/dunst/press/2003/03_09_01_citadel/03_09_01_citadel.html") {
+  if ([
+    "/dunst/press/2003/03_09_01_citadel/03_09_01_citadel.html",
+    "/dunst/press/2003/03_03_01_zanne/03_03_01_zanne.html",
+  ].includes(page.pathname)) {
     page.search = archiveVersionQuery;
   }
   return fetch(page, {mode: "same-origin"});
