@@ -953,8 +953,53 @@ function pressYearRoute(year, articlePath) {
   return route.href;
 }
 
+// Preserve the widths of the existing archive cards while sharing their typography.
+const pressCreditsWidths = new Map([
+  ["02_11_01_filmhuset.html", 229],
+  ["02_10_01_prostitution.html", 490.8],
+  ["02_08_01_gay_night.html", 259.7],
+  ["03_11_01_homobog.html", 286.3],
+  ["03_09_01_gritt.html", 161.9],
+  ["03_08_01_sodoma.html", 236.7],
+  ["03_04_01_straight_fish.html", 345.1],
+  ["03_04_01_straight_dennis.html", 277.1],
+  ["03_04_01_straight_ramona.html", 301.8],
+  ["03_04_01_arty_farty.html", 285.8],
+  ["03_03_01_kvindesmaek.html", 257.1],
+  ["03_03_01_zanne.html", 359],
+  ["03_02_01_ramona.html", 304],
+  ["03_02_01_gritt.html", 204.7],
+  ["04_04_01_kanal_dunst_pan.html", 258.8],
+  ["04_04_01_zulu_pan.html", 258.8],
+  ["04_02_01_gritt.html", 366],
+  ["04_02_01_puta.html", 202.9],
+]);
+
+function formatPressCredits(container, path) {
+  const name = path.split("/").at(-1);
+  const width = pressCreditsWidths.get(name);
+  if (!width && name !== "03_08_01_knud_pride.html") return;
+  const gray = container.querySelector('[bgcolor="#999999" i], [bgcolor="#666666" i]');
+  if (!gray) return;
+  if (!width) {
+    gray.classList.add("press-credits-title");
+    return;
+  }
+  const credits = gray.closest("table");
+  credits.classList.add("press-credits");
+  credits.style.setProperty("--press-credits-width", `${width}px`);
+  for (const row of credits.rows) {
+    for (const cell of row.cells) {
+      if (cell.querySelector('font:is([size="4"], [size="5"], [size="6"], [size="7"])')) {
+        cell.classList.add("press-credits-title");
+      }
+    }
+  }
+}
+
 function fitPressArticle(container, path = archivePath) {
   container.classList.add("press-article-content");
+  formatPressCredits(container, path);
   const table = container.querySelector(":scope > table");
   if (!table) return;
   table.classList.add("press-article-table");
@@ -992,6 +1037,13 @@ async function showPressYear(year) {
   index.className = "press-year-index";
   const summary = document.createElement("summary");
   summary.textContent = `Vælg presseopslag fra ${year}`;
+  const desktopIndex = document.createElement("div");
+  desktopIndex.className = "press-year-index-desktop";
+  const desktopTitle = document.createElement("h2");
+  desktopTitle.className = "press-year-index-heading";
+  desktopTitle.textContent = summary.textContent;
+  desktopIndex.append(desktopTitle);
+  index.append(summary);
   const links = document.createElement("nav");
   links.setAttribute("aria-label", `Presseopslag fra ${year}`);
   const articlePaths = [];
@@ -1079,17 +1131,21 @@ async function showPressYear(year) {
   article.className = "press-year-article";
   const articleContent = document.createElement("div");
   article.append(articleContent);
-  index.append(summary, links);
   const layout = document.createElement("div");
   layout.className = "press-year-layout";
   const navigation = document.createElement("section");
   navigation.className = "press-year-navigation";
-  navigation.append(index);
   layout.append(navigation, article);
   archiveContent.replaceChildren(layout);
   const narrow = matchMedia("(max-width: 900px), (max-width: 1024px) and (max-height: 500px)");
-  index.open = !narrow.matches;
-  narrow.addEventListener("change", (event) => { index.open = !event.matches; });
+  function placePressIndex() {
+    const picker = narrow.matches ? index : desktopIndex;
+    picker.append(links);
+    navigation.replaceChildren(picker);
+    navigation.scrollTop = 0;
+  }
+  placePressIndex();
+  narrow.addEventListener("change", placePressIndex);
   let activeArticle = null;
   let selectionToken = 0;
   async function selectArticle(path, updateHistory = false) {

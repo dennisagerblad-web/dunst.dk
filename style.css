@@ -537,23 +537,37 @@ details[open] > summary::after { transform: rotate(180deg); }
 .press-year-article { grid-area: article; min-width: 0; }
 .press-year-navigation { grid-area: index; min-width: 0; background: #fff url("/dunst/0/images/fade_right.jpg") repeat-y right top; }
 @media (min-width: 901px) and (min-height: 501px), (min-width: 1025px) {
+  .press-year-page { --press-content-top: 112px; --press-navigation-top: 40px; }
+  .press-year-page .main-area { padding-top: var(--press-content-top); }
   .press-year-navigation {
-    --press-navigation-top: 112px;
     position: sticky;
     top: var(--press-navigation-top);
+    margin-top: calc(var(--press-navigation-top) - var(--press-content-top));
     align-self: start;
     max-height: calc(100dvh - var(--press-navigation-top) - 16px);
     overflow-y: auto;
     overscroll-behavior: contain;
-    scrollbar-gutter: stable;
+    border: 1px solid var(--purple);
   }
-  .press-year-index summary { position: sticky; top: 0; z-index: 1; }
+  .press-year-index-heading {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin: 0;
+    padding: 9px var(--box-inset);
+    border-bottom: 1px solid var(--purple);
+    background: var(--blue);
+    color: #000;
+    font-size: 18px;
+    font-weight: 700;
+  }
 }
 .press-year-index { border: 1px solid var(--purple); border-radius: 12px; }
 .press-year-index summary { padding: 9px 28px 9px var(--box-inset); border-radius: 11px; background: var(--blue); color: #000; font-size: 18px; font-weight: 700; }
 .press-year-index summary::after { position: absolute; right: 12px; top: calc(50% - .17em); }
 .press-year-index[open] summary { border-bottom: 1px solid var(--purple); border-radius: 11px 11px 0 0; }
-.press-year-index nav { padding: 8px; border-radius: 0 0 11px 11px; background: var(--cream); text-align: left; }
+.press-year-navigation nav { padding: 8px; background: var(--cream); text-align: left; }
+.press-year-index nav { border-radius: 0 0 11px 11px; }
 .press-year-title { margin: 0 0 8px; padding: 8px 12px; font-size: 26px; line-height: 1.3; }
 .press-year-months { display: grid; gap: 12px; }
 .press-year-month { border: 1px solid var(--purple); background: #fff; min-width: 0; }
@@ -562,8 +576,8 @@ details[open] > summary::after { transform: rotate(180deg); }
 .press-year-item { position: relative; padding: 9px 34px 9px 0; text-align: left; overflow-wrap: anywhere; font-size: 14px; line-height: 1.35; }
 .press-year-item + .press-year-item { border-top: 1px solid var(--blue); }
 .archive-content .press-year-item img { display: block; width: auto; max-width: 100%; height: auto; margin: 0 0 4px; }
-.press-year-index a { color: var(--purple); font-size: 14px; font-weight: 400; }
-.press-year-index a[aria-current="page"] { font-weight: 700; position: relative; color: #111; text-decoration: underline; }
+.press-year-navigation a { color: var(--purple); font-size: 14px; font-weight: 400; }
+.press-year-navigation a[aria-current="page"] { font-weight: 700; position: relative; color: #111; text-decoration: underline; }
 .press-year-item:has(a[aria-current="page"])::after {
   content: "";
   position: absolute;
@@ -576,7 +590,7 @@ details[open] > summary::after { transform: rotate(180deg); }
   transform: translateY(-50%);
   pointer-events: none;
 }
-.press-year-index nav > a { display: block; padding: 4px; }
+.press-year-navigation nav > a { display: block; padding: 4px; }
 .press-article-content { width: min(100%, 800px); min-width: 0; margin-inline: auto; overflow-wrap: anywhere; }
 .press-article-content :is(table, iframe, video, object, embed) { max-width: 100%; }
 .archive-detail :is(.archive-content.press-article-content, .archive-content .press-article-content) > table.press-article-table {
@@ -661,17 +675,32 @@ details[open] > summary::after { transform: rotate(180deg); }
   width: min(100%, 359px) !important;
   margin-inline: auto;
 }
-/* Match the compact credits grid in the original interview. */
-.archive-content .zanne-interview table.zanne-credits { table-layout: fixed; border-spacing: 1px; background: #fff; }
-.archive-content .zanne-interview .zanne-credits td {
+/* Compact credits grid from the Zanne interview, shared by the press archive. */
+.archive-content table.press-credits {
+  width: min(100%, var(--press-credits-width)) !important;
+  border-spacing: 1px;
+  background: #fff;
+}
+.archive-content .zanne-interview table.zanne-credits { table-layout: fixed; }
+.archive-content .zanne-interview .zanne-credits col:first-child { width: 50px; }
+.archive-content .press-credits > tbody > tr > td {
   padding: 2px !important;
   font-size: 10px !important;
   line-height: normal;
 }
-.archive-content .zanne-interview .zanne-credits col:first-child { width: 50px; }
-.archive-content .zanne-interview .zanne-credits tr:first-child td {
-  padding-left: 6px !important;
+.archive-content .press-credits[bgcolor="#666666" i] > tbody > tr:not([bgcolor]) > td:not([bgcolor]) {
+  background: #666;
+}
+.archive-content .press-credits td.press-credits-title,
+.archive-content .press-article-table > tbody > tr > td.press-credits-title {
+  padding: 2px 6px !important;
   font-size: clamp(18px, 6vw, 24px) !important;
+  font-weight: 700;
+  line-height: normal;
+}
+.archive-content > table.press-article-table > tbody > tr > td.press-credits-title,
+.press-year-article table.press-article-table > tbody > tr > td.press-credits-title {
+  border: 1px solid #fff;
 }
 .zanne-interview-title { margin: 0; font-size: 18px; text-align: center; }
 .archive-content .zanne-interview .zanne-photo > img.zanne-portrait { width: 100%; margin: 0; }
