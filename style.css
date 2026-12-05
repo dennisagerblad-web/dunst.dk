@@ -676,6 +676,17 @@ details[open] > summary::after { transform: rotate(180deg); }
   margin-inline: auto;
 }
 /* Compact credits grid from the Zanne interview, shared by the press archive. */
+.archive-content .press-article-table > tbody > tr > td:has(> .press-credits-photo-width) {
+  padding-inline: 0 !important;
+}
+.archive-content .press-credits-photo-width {
+  margin-inline: auto;
+}
+.archive-content .press-credits-heading {
+  box-sizing: border-box;
+  width: min(100%, var(--press-credits-width, 100%));
+  border: 1px solid #fff;
+}
 .archive-content table.press-credits {
   width: min(100%, var(--press-credits-width)) !important;
   border-spacing: 1px;
@@ -692,15 +703,11 @@ details[open] > summary::after { transform: rotate(180deg); }
   background: #666;
 }
 .archive-content .press-credits td.press-credits-title,
-.archive-content .press-article-table > tbody > tr > td.press-credits-title {
+.archive-content .press-credits-heading.press-credits-title {
   padding: 2px 6px !important;
   font-size: clamp(18px, 6vw, 24px) !important;
   font-weight: 700;
   line-height: normal;
-}
-.archive-content > table.press-article-table > tbody > tr > td.press-credits-title,
-.press-year-article table.press-article-table > tbody > tr > td.press-credits-title {
-  border: 1px solid #fff;
 }
 .zanne-interview-title { margin: 0; font-size: 18px; text-align: center; }
 .archive-content .zanne-interview .zanne-photo > img.zanne-portrait { width: 100%; margin: 0; }

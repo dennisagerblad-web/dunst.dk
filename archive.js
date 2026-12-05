@@ -975,26 +975,62 @@ const pressCreditsWidths = new Map([
   ["04_02_01_puta.html", 202.9],
 ]);
 
+// A short heading or caption may sit between these credits and the photo.
+const pressCreditsPhotos = new Map([
+  ["02_10_01_prostitution.html", "02_10_01_pan_puta_01.jpg"],
+  ["03_09_01_gritt.html", "03_09_01_grit.jpg"],
+  ["03_08_01_knud_pride.html", "03_08_01_knud_pride.gif"],
+  ["03_04_01_straight_dennis.html", "presse_panbladet_06b.jpg"],
+  ["03_04_01_straight_ramona.html", "03_04_01_straight_ramona.jpg"],
+  ["03_03_01_kvindesmaek.html", "03_03_01_zanne.jpg"],
+  ["03_02_01_ramona.html", "03_02_01_ramona.jpg"],
+]);
+const pressCreditsObservers = new WeakMap();
+
 function formatPressCredits(container, path) {
+  pressCreditsObservers.get(container)?.disconnect();
+  pressCreditsObservers.delete(container);
+
   const name = path.split("/").at(-1);
   const width = pressCreditsWidths.get(name);
   if (!width && name !== "03_08_01_knud_pride.html") return;
   const gray = container.querySelector('[bgcolor="#999999" i], [bgcolor="#666666" i]');
   if (!gray) return;
-  if (!width) {
-    gray.classList.add("press-credits-title");
-    return;
-  }
-  const credits = gray.closest("table");
-  credits.classList.add("press-credits");
-  credits.style.setProperty("--press-credits-width", `${width}px`);
-  for (const row of credits.rows) {
-    for (const cell of row.cells) {
-      if (cell.querySelector('font:is([size="4"], [size="5"], [size="6"], [size="7"])')) {
-        cell.classList.add("press-credits-title");
+  let credits;
+  if (width) {
+    credits = gray.closest("table");
+    credits.classList.add("press-credits");
+    credits.style.setProperty("--press-credits-width", `${width}px`);
+    for (const row of credits.rows) {
+      for (const cell of row.cells) {
+        if (cell.querySelector('font:is([size="4"], [size="5"], [size="6"], [size="7"])')) {
+          cell.classList.add("press-credits-title");
+        }
       }
     }
+  } else {
+    credits = document.createElement("div");
+    credits.className = "press-credits-heading press-credits-title";
+    credits.style.backgroundColor = gray.getAttribute("bgcolor");
+    gray.removeAttribute("bgcolor");
+    credits.append(...gray.childNodes);
+    gray.append(credits);
   }
+  const photoName = pressCreditsPhotos.get(name);
+  if (!photoName) return;
+  const photo = [...container.querySelectorAll("img")].find((image) =>
+    new URL(image.src).pathname.split("/").at(-1) === photoName);
+  if (!photo) return;
+
+  credits.classList.add("press-credits-photo-width");
+  const syncPhotoWidth = () => {
+    const photoWidth = photo.getBoundingClientRect().width;
+    if (photoWidth) credits.style.setProperty("--press-credits-width", `${photoWidth}px`);
+  };
+  syncPhotoWidth();
+  const observer = new ResizeObserver(syncPhotoWidth);
+  observer.observe(photo);
+  pressCreditsObservers.set(container, observer);
 }
 
 function fitPressArticle(container, path = archivePath) {

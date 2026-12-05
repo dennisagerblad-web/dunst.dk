@@ -124,6 +124,7 @@
     ["Ramona Macho", "Ramona Unplugged II · Panbladet", "/dunst/press/2003/03_02_01_ramona_pan/03_02_01_ramona.html"],
     ["Stimulundia", "Trash Transer i dræberstilletter · Citadel", "/dunst/press/2003/03_09_01_citadel/03_09_01_citadel.html"],
     ["Tove Hansen", "Dragende damer · portræt af Tove Hansen", "/dunst/press/2006/06_02_01_tove_hansen/06_02_01_panbladet.html"],
+    ["Zanne Bizze", "Kvindesmæk", "/dunst/press/2003/03_03_01_kvindesmaek/03_03_01_kvindesmaek.html"],
     ["Zanne Bizze", "Fuck parforholdet · Panbladet", "/dunst/press/2003/03_03_01_zanne/03_03_01_zanne.html"],
   ];
   const personAliases = {
